@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.DS_Store
+Thumbs.db
+*.local
+dev-server.log
+dev-server.err.log
+
+# Full-resolution originals — too large for git, regenerate via `npm run images`
+src-media/
+assets/media/syb images.png/
+
+# Archives & scratch files
+_backup-old/
+state.txt
+_ssr-check.mjs
+
