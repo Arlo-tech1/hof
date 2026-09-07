@@ -1,22 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./App.css";
 
 // Local, optimized media — generated from src-media/ via `npm run images`.
-// 1.png (owner headshot) -> hero, 13.png (owner on set) -> about,
-// 2.png–12.png -> selected work.
+// 1.png (owner headshot) -> hero, 13.png (owner on set) -> about.
+// The portfolio photographs are organised per category in
+// src/data/galleries.js, which imports the work-*.webp frames.
 import heroPortrait from "../assets/media/hero-portrait.webp";
 import aboutOnset from "../assets/media/about-onset.webp";
-import work01 from "../assets/media/work-01.webp";
-import work02 from "../assets/media/work-02.webp";
-import work03 from "../assets/media/work-03.webp";
-import work04 from "../assets/media/work-04.webp";
-import work05 from "../assets/media/work-05.webp";
-import work06 from "../assets/media/work-06.webp";
-import work07 from "../assets/media/work-07.webp";
-import work08 from "../assets/media/work-08.webp";
-import work09 from "../assets/media/work-09.webp";
-import work10 from "../assets/media/work-10.webp";
-import work11 from "../assets/media/work-11.webp";
+import { galleries, getGallery } from "./data/galleries.js";
 
 /* ---- Brand icons (original glyphs) ---- */
 
@@ -54,85 +45,13 @@ function WhatsAppIcon() {
   );
 }
 
-const portfolio = [
-  {
-    id: 1,
-    title: "White Light — Studio",
-    category: "Editorial",
-    year: "2025",
-    image: work01,
-  },
-  {
-    id: 2,
-    title: "Rose Quartz",
-    category: "Editorial",
-    year: "2025",
-    image: work02,
-  },
-  {
-    id: 3,
-    title: "Warm Tone Study",
-    category: "Portrait",
-    year: "2024",
-    image: work03,
-  },
-  {
-    id: 4,
-    title: "Crimson Muse",
-    category: "Editorial",
-    year: "2024",
-    image: work04,
-  },
-  {
-    id: 5,
-    title: "The Gentleman",
-    category: "Editorial",
-    year: "2025",
-    image: work05,
-  },
-  {
-    id: 6,
-    title: "Pinstripe Poise",
-    category: "Editorial",
-    year: "2025",
-    image: work06,
-  },
-  {
-    id: 7,
-    title: "Reach",
-    category: "Editorial",
-    year: "2024",
-    image: work07,
-  },
-  {
-    id: 8,
-    title: "Rose Quartz II",
-    category: "Editorial",
-    year: "2025",
-    image: work08,
-  },
-  {
-    id: 9,
-    title: "Monochrome Muse",
-    category: "Portrait",
-    year: "2024",
-    image: work09,
-  },
-  {
-    id: 10,
-    title: "Pretty in Pink",
-    category: "Portrait",
-    year: "2024",
-    image: work10,
-  },
-  {
-    id: 11,
-    title: "Roses & Rouge",
-    category: "Editorial",
-    year: "2025",
-    image: work11,
-  },
-];
+// ---- WhatsApp inquiry routing ----
+// Your WhatsApp number in international format, DIGITS ONLY (no "+", spaces
+// or dashes), e.g. "2348012345678". When set, "Send inquiry" opens WhatsApp
+// with the whole form pre-filled as the message. Leave "" to fall back to the
+// short link (chat opens, but the message cannot be pre-filled).
+const WHATSAPP_NUMBER = "";
+const WHATSAPP_FALLBACK_URL = "https://wa.me/message/C7WBEDY73CBVF1";
 
 const services = [
   {
@@ -161,26 +80,111 @@ const services = [
   },
 ];
 
+const GALLERY_HASH_PREFIX = "#/gallery/";
+
+// Reads the open gallery from the URL (e.g. #/gallery/wedding) so the
+// browser back button and shared deep links work like real navigation.
+function readGalleryHash() {
+  if (typeof window === "undefined") return null;
+
+  const { hash } = window.location;
+
+  return hash.startsWith(GALLERY_HASH_PREFIX)
+    ? decodeURIComponent(hash.slice(GALLERY_HASH_PREFIX.length))
+    : null;
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [selectedImage, setSelectedImage] = useState(null);
   const [submitted, setSubmitted] = useState(false);
 
-  // Category filter for the Selected Work grid. "All" (default) shows every
-  // project; set via setActiveFilter if/when filter buttons are added.
-  const [activeFilter, setActiveFilter] = useState("All");
-  const filteredPortfolio =
-    activeFilter === "All"
-      ? portfolio
-      : portfolio.filter((item) => item.category === activeFilter);
+  // Nested portfolio: null = category tiles view, otherwise a gallery id.
+  const [activeGalleryId, setActiveGalleryId] = useState(readGalleryHash);
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+
+  const activeGallery = getGallery(activeGalleryId);
+  const lightboxPhoto = activeGallery
+    ? activeGallery.photos[lightboxIndex] || null
+    : null;
+
+  // Keep the view in sync with the URL (back/forward buttons, deep links).
+  useEffect(() => {
+    const onHashChange = () => setActiveGalleryId(readGalleryHash());
+
+    window.addEventListener("hashchange", onHashChange);
+
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  // When the open category changes: reset the lightbox and bring the
+  // gallery header back into view. Skipped on the very first render.
+  const prevGalleryRef = useRef(undefined);
 
   useEffect(() => {
-    document.body.style.overflow = selectedImage ? "hidden" : "";
+    const isFirstRender = prevGalleryRef.current === undefined;
+    const changed = prevGalleryRef.current !== activeGalleryId;
+
+    prevGalleryRef.current = activeGalleryId;
+
+    if (changed) setLightboxIndex(null);
+
+    if (isFirstRender && activeGalleryId) {
+      // Deep link: land the visitor directly on the open gallery.
+      const work = document.getElementById("work");
+
+      if (work) {
+        setTimeout(() => work.scrollIntoView({ block: "start" }), 60);
+      }
+    } else if (!isFirstRender && changed) {
+      document.getElementById("work")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  }, [activeGalleryId]);
+
+  useEffect(() => {
+    document.body.style.overflow = lightboxPhoto ? "hidden" : "";
 
     return () => {
       document.body.style.overflow = "";
     };
-  }, [selectedImage]);
+  }, [lightboxPhoto]);
+
+  // Lightbox keyboard controls: Esc closes, arrows step through the gallery.
+  useEffect(() => {
+    if (lightboxIndex === null || !activeGallery) return undefined;
+
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowRight") stepLightbox(1);
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lightboxIndex, activeGallery]);
+
+  const openGallery = (id) => {
+    window.location.hash = `${GALLERY_HASH_PREFIX}${id}`;
+  };
+
+  const closeGallery = () => {
+    if (readGalleryHash()) window.location.hash = "";
+  };
+
+  const openLightbox = (index) => setLightboxIndex(index);
+
+  const closeLightbox = () => setLightboxIndex(null);
+
+  const stepLightbox = (dir) => {
+    if (!activeGallery) return;
+
+    const count = activeGallery.photos.length;
+
+    setLightboxIndex((i) => (i === null ? 0 : (i + dir + count) % count));
+  };
 
   const scrollTo = (id) => {
     setMenuOpen(false);
@@ -193,11 +197,34 @@ function App() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    const data = new FormData(e.currentTarget);
+    const name = String(data.get("name") || "").trim();
+    const email = String(data.get("email") || "").trim();
+    const session = String(data.get("session") || "").trim();
+    const message = String(data.get("message") || "").trim();
+
+    const text = [
+      "Hello SYB! New session inquiry from your portfolio:",
+      "",
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Session type: ${session}`,
+      "",
+      message,
+    ].join("\n");
+
+    const url = WHATSAPP_NUMBER
+      ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
+      : WHATSAPP_FALLBACK_URL;
+
+    window.open(url, "_blank", "noopener,noreferrer");
+
     setSubmitted(true);
 
     setTimeout(() => {
       setSubmitted(false);
-    }, 5000);
+    }, 6000);
   };
 
   return (
@@ -454,61 +481,142 @@ function App() {
             03 — SELECTED WORK
           </div>
 
-          <div className="work-heading">
+          {activeGallery ? (
 
-            <h2>
-              A quiet study of light and people.
-            </h2>
+            // ---- Nested gallery: one category's full collection ----
 
-          </div>
+            <div className="gallery-view">
 
-          <div className="portfolio-grid">
-
-            {filteredPortfolio.map((item) => (
-
-              <article
-                className="portfolio-card"
-                key={item.id}
-                onClick={() => setSelectedImage(item)}
+              <button
+                className="gallery-back"
+                onClick={closeGallery}
               >
+                <span aria-hidden="true">←</span>
+                All categories
+              </button>
 
-                <div className="portfolio-image-wrapper">
+              <header className="gallery-header">
+                <h2>{activeGallery.name}</h2>
 
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="portfolio-image"
-                  />
+                <p>{activeGallery.description}</p>
 
-                  <div className="portfolio-overlay">
-                    <span>View project</span>
-                    <span>↗</span>
-                  </div>
+                <span className="gallery-count">
+                  {activeGallery.photos.length}{" "}
+                  {activeGallery.photos.length === 1
+                    ? "photograph"
+                    : "photographs"}
+                </span>
+              </header>
 
-                </div>
+              <div className="gallery-masonry">
 
-                <div className="portfolio-info">
-                  <div>
-                    <h3>{item.title}</h3>
-                    <p>
-                      {item.category} · {item.year}
-                    </p>
-                  </div>
+                {activeGallery.photos.map((photo, index) => (
 
-                  <span className="portfolio-arrow">↗</span>
-                </div>
+                  <figure
+                    className={`gallery-item${
+                      photo.placeholder ? " gallery-item-placeholder" : ""
+                    }`}
+                    key={photo.id}
+                    onClick={
+                      photo.placeholder
+                        ? undefined
+                        : () => openLightbox(index)
+                    }
+                  >
 
-              </article>
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      loading={index > 2 ? "lazy" : "eager"}
+                      decoding="async"
+                    />
 
-            ))}
+                    {!photo.placeholder && (
+                      <figcaption className="gallery-item-info">
+                        <span>{photo.title}</span>
+                        <span>{photo.year}</span>
+                      </figcaption>
+                    )}
 
-            {filteredPortfolio.length === 0 && (
-              <p className="portfolio-empty">
-                No projects in this category yet — new work is on the way.
-              </p>
-            )}
+                  </figure>
 
-          </div>
+                ))}
+
+              </div>
+
+            </div>
+
+          ) : (
+
+            // ---- Main portfolio: one visual tile per category ----
+
+            <>
+
+              <div className="work-heading">
+
+                <h2>
+                  A quiet study of light and people.
+                </h2>
+
+                <p className="work-heading-note">
+                  Select a category to view the full collection.
+                </p>
+
+              </div>
+
+              <div className="category-tiles">
+
+                {galleries.map((gallery) => (
+
+                  <article
+                    className="category-tile"
+                    key={gallery.id}
+                    onClick={() => openGallery(gallery.id)}
+                  >
+
+                    <div className="category-tile-media">
+
+                      <img
+                        src={gallery.cover}
+                        alt={`${gallery.name} photography by SYB`}
+                        className="category-tile-image"
+                        loading="lazy"
+                        decoding="async"
+                      />
+
+                      <div className="category-tile-overlay">
+                        <span>View gallery</span>
+                        <span aria-hidden="true">↗</span>
+                      </div>
+
+                    </div>
+
+                    <div className="category-tile-info">
+                      <div>
+                        <h3>{gallery.name}</h3>
+                        <p>
+                          {gallery.photos.length}{" "}
+                          {gallery.photos.length === 1
+                            ? "photograph"
+                            : "photographs"}{" "}
+                          · {gallery.tagline}
+                        </p>
+                      </div>
+
+                      <span className="portfolio-arrow" aria-hidden="true">
+                        →
+                      </span>
+                    </div>
+
+                  </article>
+
+                ))}
+
+              </div>
+
+            </>
+
+          )}
 
           <div className="work-more">
             <a
@@ -598,6 +706,7 @@ function App() {
                   <label htmlFor="name">Name</label>
                   <input
                     id="name"
+                    name="name"
                     type="text"
                     placeholder="Your name"
                     required
@@ -608,6 +717,7 @@ function App() {
                   <label htmlFor="email">Email</label>
                   <input
                     id="email"
+                    name="email"
                     type="email"
                     placeholder="you@example.com"
                     required
@@ -622,9 +732,12 @@ function App() {
                   Session type
                 </label>
 
-                <select id="session" required defaultValue="">
+                <select id="session" name="session" required defaultValue="">
                   <option value="" disabled>
                     Choose one...
+                  </option>
+                  <option value="birthday">
+                    Birthday
                   </option>
                   <option value="portrait">
                     Portrait
@@ -650,6 +763,7 @@ function App() {
 
                 <textarea
                   id="message"
+                  name="message"
                   rows="6"
                   placeholder="Tell me a little about your project..."
                   required
@@ -661,13 +775,13 @@ function App() {
                 type="submit"
                 className="submit-button"
               >
-                {submitted ? "Inquiry sent ✓" : "Send inquiry"}
+                {submitted ? "WhatsApp opened ✓" : "Send inquiry"}
               </button>
 
               {submitted && (
                 <p className="success-message">
-                  Thanks for reaching out. I'll get back to you within
-                  24 hours.
+                  WhatsApp is open in a new tab — just press send there and
+                  I'll get back to you within 24 hours.
                 </p>
               )}
 
@@ -769,19 +883,58 @@ function App() {
 
       {/* ================= LIGHTBOX ================= */}
 
-      {selectedImage && (
+      {lightboxPhoto && (
 
         <div
           className="lightbox"
-          onClick={() => setSelectedImage(null)}
+          onClick={closeLightbox}
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightboxPhoto.title}
         >
+
+          <span className="lightbox-counter">
+            {String(lightboxIndex + 1).padStart(2, "0")} /{" "}
+            {String(activeGallery.photos.length).padStart(2, "0")}
+          </span>
 
           <button
             className="lightbox-close"
-            onClick={() => setSelectedImage(null)}
+            onClick={closeLightbox}
+            aria-label="Close lightbox"
           >
             ×
           </button>
+
+          {activeGallery.photos.length > 1 && (
+
+            <>
+
+              <button
+                className="lightbox-nav lightbox-prev"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  stepLightbox(-1);
+                }}
+                aria-label="Previous photograph"
+              >
+                ←
+              </button>
+
+              <button
+                className="lightbox-nav lightbox-next"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  stepLightbox(1);
+                }}
+                aria-label="Next photograph"
+              >
+                →
+              </button>
+
+            </>
+
+          )}
 
           <div
             className="lightbox-content"
@@ -789,15 +942,15 @@ function App() {
           >
 
             <img
-              src={selectedImage.image}
-              alt={selectedImage.title}
+              src={lightboxPhoto.src}
+              alt={lightboxPhoto.alt}
             />
 
             <div className="lightbox-info">
               <div>
-                <h3>{selectedImage.title}</h3>
+                <h3>{lightboxPhoto.title}</h3>
                 <p>
-                  {selectedImage.category} · {selectedImage.year}
+                  {activeGallery.name} · {lightboxPhoto.year}
                 </p>
               </div>
 

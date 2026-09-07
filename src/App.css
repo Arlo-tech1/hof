@@ -1323,3 +1323,352 @@ img {
     font-size: 39px;
   }
 }
+
+/* =========================
+   PORTFOLIO — CATEGORY TILES
+   (main portfolio view)
+========================= */
+
+.work-heading-note {
+  padding-bottom: 10px;
+  color: #77736d;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.category-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 45px 24px;
+}
+
+.category-tile {
+  cursor: pointer;
+}
+
+.category-tile-media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 0.8;
+  background: #ddd8cf;
+}
+
+.category-tile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.category-tile:hover .category-tile-image {
+  transform: scale(1.045);
+}
+
+.category-tile-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.45),
+    rgba(0, 0, 0, 0.05) 45%,
+    rgba(0, 0, 0, 0.12)
+  );
+  color: white;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  padding: 20px;
+
+  opacity: 0;
+  transition: opacity 0.35s ease;
+
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.category-tile:hover .category-tile-overlay {
+  opacity: 1;
+}
+
+.category-tile-info {
+  padding-top: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.category-tile-info h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 19px;
+}
+
+.category-tile-info p {
+  margin-top: 4px;
+  color: #77736d;
+  font-size: 10px;
+}
+
+/* =========================
+   PORTFOLIO — GALLERY VIEW
+   (one category's collection)
+========================= */
+
+.gallery-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  background: transparent;
+  border: 1px solid #aaa59c;
+  border-radius: 100px;
+  padding: 10px 20px;
+
+  font-size: 11px;
+  letter-spacing: 0.06em;
+
+  transition: all 0.25s ease;
+}
+
+.gallery-back:hover {
+  background: var(--black);
+  border-color: var(--black);
+  color: white;
+}
+
+.gallery-header {
+  margin-top: 38px;
+  margin-bottom: 45px;
+}
+
+.gallery-header h2 {
+  font-family: var(--serif);
+  font-size: clamp(38px, 4vw, 58px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.gallery-header p {
+  margin-top: 16px;
+  max-width: 560px;
+
+  color: #68645e;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.gallery-count {
+  display: inline-block;
+  margin-top: 16px;
+  padding-bottom: 6px;
+
+  border-bottom: 1px solid var(--line);
+
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: #55514c;
+}
+
+/* Masonry: CSS columns with natural aspect ratios and equal gutters */
+
+.gallery-masonry {
+  columns: 3;
+  column-gap: 20px;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+
+  margin: 0 0 20px;
+
+  background: #ddd8cf;
+  cursor: pointer;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.03);
+}
+
+.gallery-item-info {
+  position: absolute;
+  inset: auto 0 0 0;
+
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 38px 16px 14px;
+
+  color: white;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent);
+
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.gallery-item:hover .gallery-item-info {
+  opacity: 1;
+}
+
+/* Branded "collection coming soon" cards are informational only */
+
+.gallery-item-placeholder {
+  cursor: default;
+}
+
+.gallery-item-placeholder img,
+.gallery-item-placeholder:hover img {
+  transform: none;
+  transition: none;
+}
+
+/* =========================
+   LIGHTBOX — navigation
+========================= */
+
+.lightbox-counter {
+  position: fixed;
+  top: 32px;
+  left: 34px;
+  z-index: 520;
+
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+}
+
+.lightbox-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 520;
+
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(15, 15, 15, 0.45);
+  color: white;
+  font-size: 16px;
+
+  transition: all 0.25s ease;
+}
+
+.lightbox-nav:hover {
+  background: white;
+  border-color: white;
+  color: var(--black);
+}
+
+.lightbox-prev {
+  left: 26px;
+}
+
+.lightbox-next {
+  right: 26px;
+}
+
+.lightbox-content {
+  animation: lightbox-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =========================
+   RESPONSIVE — new portfolio
+========================= */
+
+@media (max-width: 1000px) {
+
+  .gallery-masonry {
+    columns: 2;
+  }
+
+}
+
+@media (max-width: 760px) {
+
+  .category-tiles {
+    gap: 30px 12px;
+  }
+
+  .gallery-header {
+    margin-top: 28px;
+    margin-bottom: 35px;
+  }
+
+  .lightbox-counter {
+    top: 22px;
+    left: 20px;
+  }
+
+  .lightbox-nav {
+    width: 38px;
+    height: 38px;
+    font-size: 14px;
+  }
+
+  .lightbox-prev {
+    left: 12px;
+  }
+
+  .lightbox-next {
+    right: 12px;
+  }
+
+}
+
+@media (max-width: 560px) {
+
+  .category-tiles {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-masonry {
+    columns: 1;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .category-tile-image,
+  .gallery-item img,
+  .lightbox-content {
+    transition: none;
+    animation: none;
+  }
+
+}

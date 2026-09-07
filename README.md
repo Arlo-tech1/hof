@@ -19,8 +19,11 @@ npm run images   # regenerate optimized .webp assets from src-media/ originals v
 - Sticky header with mobile menu and smooth-scroll navigation
 - Hero with availability badge, stats and portrait
 - About + Services (portrait / editorial / weddings)
-- Selected Work grid (11 pieces) with hover overlays, click-to-open lightbox
-  and category-ready filtering (`activeFilter` state in `App.jsx`)
+- Portfolio as **nested galleries**: visual category tiles (Birthday /
+  Portrait / Editorial / Wedding) open a dedicated masonry gallery per
+  category, with hover overlays, a lightbox (prev/next + arrow keys) and
+  hash-based URLs (`#/gallery/wedding`) so the browser back button and
+  deep links work. All category/photo data lives in `src/data/galleries.js`.
 - "View more on Instagram" call-to-action after the grid
 - Contact section with inquiry form + WhatsApp / Instagram links
 - Full footer with quick nav, contact links and social icons
@@ -30,10 +33,12 @@ npm run images   # regenerate optimized .webp assets from src-media/ originals v
 ```
 index.html                  entry HTML (fonts, favicons, #root)
 src/main.jsx                React root
-src/App.jsx                 all sections, portfolio data, lightbox
+src/App.jsx                 all sections, portfolio views, lightbox
 src/App.css                 design tokens + all styles (cream/editorial theme)
+src/data/galleries.js       portfolio categories + photo lists (add photos here)
 assets/media/               optimized .webp images used by the site
 scripts/optimize-images.js  sharp pipeline (run via `npm run images`)
+scripts/generate-teaser-frames.mjs  regenerates the Wedding placeholder frames
 src-media/                  full-resolution originals (local only, not committed)
 public/                     favicons + site.webmanifest
 ```
@@ -45,4 +50,9 @@ public/                     favicons + site.webmanifest
 - **Social links** point to Instagram (`@_syb_photography`) and WhatsApp.
 - **Contact form is client-side only** (demo) — wire it to a service such as
   Formspree before launch.
+- **Adding portfolio photos:** drop originals into `src-media/`, run
+  `npm run images`, then list the new `.webp` in the matching gallery in
+  `src/data/galleries.js`. The Wedding gallery's two branded "coming soon"
+  frames are placeholders (`placeholder: true`) — swap them for real
+  photographs when the session is delivered.
 
