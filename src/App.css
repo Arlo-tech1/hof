@@ -1672,3 +1672,27 @@ img {
   }
 
 }
+
+/* =========================
+   CONTACT — clipboard fallback
+========================= */
+
+.copy-fallback {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px 14px;
+
+  border: 1px dashed #a9a49b;
+  border-radius: 0;
+  background: var(--cream-light);
+  color: #4e4a45;
+  font-size: 11px;
+  line-height: 1.6;
+  resize: vertical;
+  min-height: 120px;
+}
+
+.copy-fallback:focus {
+  outline: none;
+  border-color: var(--black);
+}

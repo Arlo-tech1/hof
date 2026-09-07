@@ -48,8 +48,12 @@ function WhatsAppIcon() {
 // ---- WhatsApp inquiry routing ----
 // Your WhatsApp number in international format, DIGITS ONLY (no "+", spaces
 // or dashes), e.g. "2348012345678". When set, "Send inquiry" opens WhatsApp
-// with the whole form pre-filled as the message. Leave "" to fall back to the
-// short link (chat opens, but the message cannot be pre-filled).
+// with the whole form pre-filled as the message — nothing to copy or type.
+//
+// Leave "" to fall back to the short link. WhatsApp does NOT allow pre-filling
+// text on wa.me/message short links, so in that mode the site copies the
+// composed inquiry to the visitor's clipboard automatically — they just paste
+// it into the chat and press send.
 const WHATSAPP_NUMBER = "";
 const WHATSAPP_FALLBACK_URL = "https://wa.me/message/C7WBEDY73CBVF1";
 
@@ -96,7 +100,9 @@ function readGalleryHash() {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  // null | "sent" | "copied" | "manual" — form-to-WhatsApp feedback states.
+  const [submitted, setSubmitted] = useState(null);
+  const [inquiryText, setInquiryText] = useState("");
 
   // Nested portfolio: null = category tiles view, otherwise a gallery id.
   const [activeGalleryId, setActiveGalleryId] = useState(readGalleryHash);
@@ -195,7 +201,7 @@ function App() {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const data = new FormData(e.currentTarget);
@@ -214,17 +220,37 @@ function App() {
       message,
     ].join("\n");
 
+    // With a number configured, the wa.me link opens WhatsApp with the
+    // inquiry pre-filled automatically. The wa.me/message short link
+    // cannot pre-fill text, so there the inquiry is copied to the
+    // clipboard instead and the visitor just pastes it into the chat.
     const url = WHATSAPP_NUMBER
       ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
       : WHATSAPP_FALLBACK_URL;
 
     window.open(url, "_blank", "noopener,noreferrer");
 
-    setSubmitted(true);
+    if (WHATSAPP_NUMBER) {
+      setSubmitted("sent");
 
-    setTimeout(() => {
-      setSubmitted(false);
-    }, 6000);
+      setTimeout(() => setSubmitted(null), 6000);
+
+      return;
+    }
+
+    setInquiryText(text);
+
+    try {
+      await navigator.clipboard.writeText(text);
+
+      setSubmitted("copied");
+
+      setTimeout(() => setSubmitted(null), 8000);
+    } catch {
+      // Clipboard unavailable (e.g. plain http) — show the text so it can
+      // be copied manually.
+      setSubmitted("manual");
+    }
   };
 
   return (
@@ -320,7 +346,7 @@ function App() {
               </div>
 
               <div className="stat">
-                <strong>8 yrs</strong>
+                <strong>5 yrs</strong>
                 <span>Behind the lens</span>
               </div>
 
@@ -775,14 +801,44 @@ function App() {
                 type="submit"
                 className="submit-button"
               >
-                {submitted ? "WhatsApp opened ✓" : "Send inquiry"}
+                {submitted === "copied"
+                  ? "Inquiry copied ✓"
+                  : submitted
+                    ? "WhatsApp opened ✓"
+                    : "Send inquiry"}
               </button>
 
-              {submitted && (
+              {submitted === "sent" && (
                 <p className="success-message">
-                  WhatsApp is open in a new tab — just press send there and
-                  I'll get back to you within 24 hours.
+                  WhatsApp is open in a new tab with your inquiry already
+                  typed in — just press send there and I'll get back to
+                  you within 24 hours.
                 </p>
+              )}
+
+              {submitted === "copied" && (
+                <p className="success-message">
+                  WhatsApp is open in a new tab and your inquiry has been
+                  copied to your clipboard — paste it into the message box
+                  (Ctrl+V or long-press → Paste) and press send.
+                </p>
+              )}
+
+              {submitted === "manual" && (
+                <div className="success-message">
+                  <p>
+                    WhatsApp is open in a new tab. Copy your inquiry below
+                    (tap the box to select all) and paste it into the chat:
+                  </p>
+
+                  <textarea
+                    className="copy-fallback"
+                    value={inquiryText}
+                    readOnly
+                    rows={6}
+                    onFocus={(e) => e.currentTarget.select()}
+                  />
+                </div>
               )}
 
             </form>
