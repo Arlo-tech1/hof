@@ -48,8 +48,9 @@ public/                     favicons + site.webmanifest
 - **Deploy:** `npm run build` → upload `dist/`. The production base is relative
   (`./`), so it works from subfolders — GitHub Pages project sites, cPanel, etc.
 - **Social links** point to Instagram (`@_syb_photography`) and WhatsApp.
-- **Contact form is client-side only** (demo) — wire it to a service such as
-  Formspree before launch.
+- **Contact form** submits straight to WhatsApp — inquiries open
+  `wa.me/<WHATSAPP_NUMBER>` in `src/App.jsx` with the whole message
+  pre-filled, so no backend is needed.
 - **Adding portfolio photos:** drop originals into `src-media/`, run
   `npm run images`, then list the new `.webp` in the matching gallery in
   `src/data/galleries.js`. The Wedding gallery's two branded "coming soon"

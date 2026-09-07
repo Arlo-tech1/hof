@@ -46,15 +46,15 @@ function WhatsAppIcon() {
 }
 
 // ---- WhatsApp inquiry routing ----
-// Your WhatsApp number in international format, DIGITS ONLY (no "+", spaces
-// or dashes), e.g. "2348012345678". When set, "Send inquiry" opens WhatsApp
-// with the whole form pre-filled as the message — nothing to copy or type.
+// SYB's WhatsApp number in international format, DIGITS ONLY (no "+", spaces
+// or dashes), e.g. "2348012345678". This is what makes the auto-prefill work:
+// "Send inquiry" opens https://wa.me/<number>?text=<inquiry> and the whole
+// message is already typed in — the visitor only presses send.
 //
-// Leave "" to fall back to the short link. WhatsApp does NOT allow pre-filling
-// text on wa.me/message short links, so in that mode the site copies the
-// composed inquiry to the visitor's clipboard automatically — they just paste
-// it into the chat and press send.
-const WHATSAPP_NUMBER = "";
+// Leave "" to fall back to the wa.me/message short link. WhatsApp does not
+// allow pre-filling text on short links, so in that mode the site copies the
+// composed inquiry to the clipboard instead — the visitor pastes and sends.
+const WHATSAPP_NUMBER = "2349034129327";
 const WHATSAPP_FALLBACK_URL = "https://wa.me/message/C7WBEDY73CBVF1";
 
 const services = [
@@ -204,26 +204,51 @@ function App() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const data = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const data = new FormData(form);
     const name = String(data.get("name") || "").trim();
     const email = String(data.get("email") || "").trim();
-    const session = String(data.get("session") || "").trim();
+    const sessionValue = String(data.get("session") || "").trim();
     const message = String(data.get("message") || "").trim();
 
+    // Validate before redirecting. The inputs' required/type attributes are
+    // the first line of defence; this is a second one so WhatsApp never
+    // opens with an empty or malformed inquiry.
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    if (!name || !emailOk || !sessionValue || !message) {
+      setSubmitted("error");
+      return;
+    }
+
+    // Show the option's visible label ("Birthday", "Wedding", …) in the
+    // message rather than the raw value ("birthday", "wedding", …).
+    const sessionSelect = form.elements.namedItem("session");
+    const service =
+      sessionSelect && sessionSelect.selectedIndex > -1
+        ? sessionSelect.options[sessionSelect.selectedIndex].text
+        : sessionValue;
+
+    // Empty/missing fields are filtered out so nothing ever renders as
+    // "undefined" or "null" inside the message.
+    const detailLines = [
+      name && `Name: ${name}`,
+      email && `Email: ${email}`,
+      service && `Service: ${service}`,
+    ].filter(Boolean);
+
     const text = [
-      "Hello SYB! New session inquiry from your portfolio:",
+      "Hello SYB Photographers, I would like to make an inquiry.",
       "",
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Session type: ${session}`,
-      "",
-      message,
+      ...detailLines,
+      ...(message ? ["", "Additional Details:", message] : []),
     ].join("\n");
 
-    // With a number configured, the wa.me link opens WhatsApp with the
-    // inquiry pre-filled automatically. The wa.me/message short link
-    // cannot pre-fill text, so there the inquiry is copied to the
-    // clipboard instead and the visitor just pastes it into the chat.
+    // Official click-to-chat format: https://wa.me/<number>?text=<encoded>.
+    // encodeURIComponent safely encodes every special character, space and
+    // emoji. wa.me works on mobile (WhatsApp app) and desktop (web/desktop
+    // app) alike. Short links cannot pre-fill text — without a number the
+    // inquiry is copied to the clipboard instead.
     const url = WHATSAPP_NUMBER
       ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
       : WHATSAPP_FALLBACK_URL;
@@ -252,6 +277,15 @@ function App() {
       setSubmitted("manual");
     }
   };
+
+  const submitLabel =
+    submitted === "copied"
+      ? "Inquiry copied ✓"
+      : submitted === "error"
+        ? "Complete the form to send"
+        : submitted
+          ? "WhatsApp opened ✓"
+          : "Send inquiry";
 
   return (
     <div className="site">
@@ -801,11 +835,7 @@ function App() {
                 type="submit"
                 className="submit-button"
               >
-                {submitted === "copied"
-                  ? "Inquiry copied ✓"
-                  : submitted
-                    ? "WhatsApp opened ✓"
-                    : "Send inquiry"}
+                {submitLabel}
               </button>
 
               {submitted === "sent" && (
@@ -839,6 +869,13 @@ function App() {
                     onFocus={(e) => e.currentTarget.select()}
                   />
                 </div>
+              )}
+
+              {submitted === "error" && (
+                <p className="success-message" role="alert">
+                  Almost there — please fill in every field (with a valid
+                  email address) and press Send inquiry again.
+                </p>
               )}
 
             </form>
