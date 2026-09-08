@@ -7,6 +7,15 @@
   <meta name="description" content="SYB — Photographer. Visual storytelling through photography." />
   <meta name="theme-color" content="#f4f1ea" />
 
+  <script>
+    /* Apply the saved theme before first paint (no flash of the wrong mode) */
+    try {
+      if (localStorage.getItem("syb-theme") === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch (e) {}
+  </script>
+
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

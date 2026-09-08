@@ -7,6 +7,7 @@
   --gray: #77736d;
   --line: #d9d5cc;
   --white: #ffffff;
+  --gold: #bd9a3e;
 
   --serif: "Playfair Display", Georgia, serif;
   --sans: "DM Sans", Arial, sans-serif;
@@ -155,6 +156,34 @@ img {
 .header-cta:hover {
   transform: translateY(-2px);
   background: #292929;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-toggle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--black);
+  font-size: 15px;
+  line-height: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-1px);
+  border-color: var(--gray);
 }
 
 .menu-button {
@@ -555,86 +584,6 @@ img {
   padding-bottom: 110px;
 }
 
-.work-heading {
-  margin-top: 45px;
-  margin-bottom: 45px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 30px;
-}
-
-.work-heading h2 {
-  font-family: var(--serif);
-  font-size: clamp(38px, 4vw, 58px);
-  font-weight: 400;
-  letter-spacing: -0.035em;
-}
-
-.work-cta {
-  margin-top: 55px;
-  display: flex;
-  justify-content: center;
-}
-
-.work-cta a {
-  display: inline-block;
-  text-decoration: none;
-  font-family: var(--sans);
-  cursor: pointer;
-}
-
-.portfolio-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 45px 20px;
-}
-
-.portfolio-card {
-  cursor: pointer;
-}
-
-.portfolio-image-wrapper {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 0.78;
-  background: #ddd8cf;
-}
-
-.portfolio-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.portfolio-card:hover .portfolio-image {
-  transform: scale(1.045);
-}
-
-.portfolio-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.35);
-  color: white;
-
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-
-  padding: 20px;
-
-  opacity: 0;
-  transition: opacity 0.35s ease;
-
-  font-size: 10px;
-  letter-spacing: 0.1em;
-}
-
-.portfolio-card:hover .portfolio-overlay {
-  opacity: 1;
-}
-
 .work-more {
   display: flex;
   justify-content: center;
@@ -645,29 +594,6 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-}
-
-.portfolio-info {
-  padding-top: 13px;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-
-.portfolio-info h3 {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: 17px;
-}
-
-.portfolio-info p {
-  margin-top: 4px;
-  color: #77736d;
-  font-size: 10px;
-}
-
-.portfolio-arrow {
-  font-size: 17px;
 }
 
 /* =========================
@@ -1227,30 +1153,6 @@ img {
     padding-bottom: 80px;
   }
 
-  .work-heading {
-    flex-direction: column;
-    align-items: flex-start;
-    margin-top: 35px;
-    margin-bottom: 35px;
-  }
-
-  .work-heading h2 {
-    font-size: 42px;
-  }
-
-  .portfolio-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 30px 12px;
-  }
-
-  .portfolio-image-wrapper {
-    aspect-ratio: 0.72;
-  }
-
-  .portfolio-info h3 {
-    font-size: 15px;
-  }
-
   /* CONTACT */
 
   .contact {
@@ -1308,107 +1210,11 @@ img {
     font-size: 8px;
   }
 
-  .portfolio-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .portfolio-image-wrapper {
-    aspect-ratio: 0.85;
-  }
-
   .about-copy h2,
   .contact-copy h2,
-  .services-heading h2,
-  .work-heading h2 {
+  .services-heading h2 {
     font-size: 39px;
   }
-}
-
-/* =========================
-   PORTFOLIO — CATEGORY TILES
-   (main portfolio view)
-========================= */
-
-.work-heading-note {
-  padding-bottom: 10px;
-  color: #77736d;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-}
-
-.category-tiles {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 45px 24px;
-}
-
-.category-tile {
-  cursor: pointer;
-}
-
-.category-tile-media {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 0.8;
-  background: #ddd8cf;
-}
-
-.category-tile-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.category-tile:hover .category-tile-image {
-  transform: scale(1.045);
-}
-
-.category-tile-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.45),
-    rgba(0, 0, 0, 0.05) 45%,
-    rgba(0, 0, 0, 0.12)
-  );
-  color: white;
-
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-
-  padding: 20px;
-
-  opacity: 0;
-  transition: opacity 0.35s ease;
-
-  font-size: 10px;
-  letter-spacing: 0.1em;
-}
-
-.category-tile:hover .category-tile-overlay {
-  opacity: 1;
-}
-
-.category-tile-info {
-  padding-top: 13px;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-
-.category-tile-info h3 {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: 19px;
-}
-
-.category-tile-info p {
-  margin-top: 4px;
-  color: #77736d;
-  font-size: 10px;
 }
 
 /* =========================
@@ -1620,10 +1426,6 @@ img {
 
 @media (max-width: 760px) {
 
-  .category-tiles {
-    gap: 30px 12px;
-  }
-
   .gallery-header {
     margin-top: 28px;
     margin-bottom: 35px;
@@ -1652,10 +1454,6 @@ img {
 
 @media (max-width: 560px) {
 
-  .category-tiles {
-    grid-template-columns: 1fr;
-  }
-
   .gallery-masonry {
     columns: 1;
   }
@@ -1664,8 +1462,9 @@ img {
 
 @media (prefers-reduced-motion: reduce) {
 
-  .category-tile-image,
   .gallery-item img,
+  .orbit-item img,
+  .orbit-item,
   .lightbox-content {
     transition: none;
     animation: none;
@@ -1695,4 +1494,451 @@ img {
 .copy-fallback:focus {
   outline: none;
   border-color: var(--black);
+}
+
+/* =========================
+   SELECTED WORKS — ORBIT
+   Photos wheel around a stationary lens: scrolling spins the
+   wheel, a gentle idle spin keeps it drifting, and the note panel
+   follows whichever frame sits at the gold pointer (3 o'clock).
+========================= */
+
+.orbit {
+  position: relative;
+  height: 220vh;
+  margin-top: 44px;
+}
+
+.orbit-sticky {
+  position: sticky;
+  top: 76px;
+  height: calc(100vh - 76px);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+.orbit-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(28px, 5vw, 84px);
+  align-items: center;
+}
+
+.orbit-stage {
+  --lens-size: clamp(250px, 26vw, 430px);
+  --orbit-card: clamp(96px, 11vw, 170px);
+  --orbit-radius: calc(var(--lens-size) * 0.62);
+  --orbit-angle: 0deg;
+
+  position: relative;
+  width: 100%;
+  height: calc(var(--lens-size) * 1.4 + var(--orbit-card));
+  overflow: hidden; /* the wall that slices ~30% off the lens */
+}
+
+/* the rotating wheel — pivots on the lens centre in the photograph */
+.orbit-ring {
+  position: absolute;
+  left: calc(var(--lens-size) * 0.32);
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--orbit-angle));
+  will-change: transform;
+}
+
+/* each frame: pushed out onto the track, then re-uprighted.
+   Only the featured frame and its two neighbours are visible. */
+.orbit-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: var(--orbit-card);
+  height: var(--orbit-card);
+  padding: 0;
+  border: none;
+  background: transparent;
+  appearance: none;
+
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+
+  transform: translate(-50%, -50%) rotate(var(--item-angle))
+    translateY(calc(var(--orbit-radius) * -1))
+    rotate(calc(var(--item-angle) * -1)) scale(1);
+
+  transition: opacity 0.35s ease,
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.orbit-item.is-near {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.orbit-item.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 2;
+
+  /* the featured picture grows past its two neighbours */
+  transform: translate(-50%, -50%) rotate(var(--item-angle))
+    translateY(calc(var(--orbit-radius) * -1))
+    rotate(calc(var(--item-angle) * -1)) scale(1.3);
+}
+
+/* the photo counters the wheel's rotation so it always stays
+   upright, plus a small scrapbook tilt per frame */
+.orbit-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  border: 4px solid var(--white);
+  box-shadow: 0 14px 30px rgba(17, 17, 17, 0.16);
+
+  transform: rotate(calc(var(--orbit-angle) * -1)) rotate(var(--tilt));
+  transition: box-shadow 0.35s ease;
+  will-change: transform;
+}
+
+.orbit-item:hover img,
+.orbit-item:focus-visible img {
+  box-shadow: 0 18px 38px rgba(17, 17, 17, 0.28);
+}
+
+.orbit-item:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 3px;
+}
+
+.orbit-item.is-active img {
+  box-shadow:
+    0 22px 44px rgba(17, 17, 17, 0.3),
+    0 0 0 2px var(--gold);
+}
+
+/* the lens photograph — transparent cutout riding 30% past the wall */
+.orbit-lens {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--lens-size) * -0.48);
+  transform: translateY(-50%);
+  width: calc(var(--lens-size) * 1.6);
+  height: auto;
+  filter: drop-shadow(0 24px 40px rgba(17, 17, 17, 0.35));
+}
+
+/* gold lap counter arcing around the lens — fills once per revolution */
+.orbit-progress {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--lens-size) * -0.28);
+  transform: translateY(-50%);
+  width: calc(var(--lens-size) * 1.2);
+  height: calc(var(--lens-size) * 1.2);
+  pointer-events: none;
+}
+
+.orbit-progress-track {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.orbit-progress-arc {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/* hover chip — tells visitors the frames are doors, not decoration */
+.orbit-chip {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+
+  transform: translateX(-50%) rotate(calc(var(--orbit-angle) * -1));
+
+  background: rgba(17, 17, 17, 0.85);
+  color: #f4f1ea;
+  padding: 7px 13px;
+  border-radius: 100px;
+
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.orbit-item:hover .orbit-chip,
+.orbit-item:focus-visible .orbit-chip {
+  opacity: 1;
+}
+
+.orbit-hint {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #77736d;
+}
+
+/* note panel — follows the featured frame's category */
+.orbit-note {
+  max-width: 430px;
+}
+
+.orbit-note-card {
+  background: var(--cream-light);
+  border: 1px solid var(--line);
+  padding: clamp(24px, 3vw, 40px);
+
+  animation: orbit-note-in 0.4s ease both;
+}
+
+@keyframes orbit-note-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.orbit-note-kicker {
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #67625b;
+}
+
+.orbit-note-title {
+  margin-top: 12px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(30px, 3vw, 42px);
+  letter-spacing: -0.03em;
+}
+
+.orbit-note-copy {
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #68645e;
+}
+
+.orbit-note-meta {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #55514c;
+}
+
+.orbit-note-cta {
+  margin-top: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* stacked layout: wheel on top, note below */
+@media (max-width: 1000px) {
+
+  .orbit {
+    height: 200vh;
+  }
+
+  .orbit-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .orbit-stage {
+    --lens-size: clamp(230px, 34vw, 380px);
+  }
+
+  .orbit-note {
+    width: 100%;
+    max-width: 540px;
+  }
+
+}
+
+/* the header shrinks to 70px on small screens */
+@media (max-width: 760px) {
+
+  .orbit-sticky {
+    top: 70px;
+    height: calc(100vh - 70px);
+  }
+
+}
+
+@media (max-width: 560px) {
+
+  .orbit {
+    height: 190vh;
+  }
+
+  .orbit-stage {
+    --lens-size: 200px;
+    --orbit-card: 92px;
+  }
+
+  .orbit-sticky {
+    gap: 10px;
+  }
+
+  .orbit-note-card {
+    padding: 20px;
+  }
+
+  .orbit-note-title {
+    font-size: 26px;
+  }
+
+  .orbit-hint {
+    padding: 0 20px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  /* .orbit-item / .orbit-item img transitions are already disabled
+     in the global reduced-motion block above */
+  .orbit-note-card {
+    animation: none;
+  }
+
+}
+
+/* =========================
+   DARK MODE
+   Warm charcoal rather than pure black — keeps the editorial warmth,
+   lets warm-skinned photographs glow, and turns the gold accent into
+   brass. Toggled via <html data-theme="dark"> (the header moon button).
+========================= */
+
+[data-theme="dark"] {
+  --cream: #131211;
+  --cream-light: #1d1b18;
+  --black: #f1ede4;
+  --gray: #a39d92;
+  --line: #2e2b26;
+  --gold: #c9a24b;
+
+  color-scheme: dark;
+}
+
+[data-theme="dark"] .header {
+  background: rgba(19, 18, 17, 0.88);
+  border-bottom-color: rgba(241, 237, 228, 0.08);
+}
+
+/* solid ink buttons invert: cream face, dark text */
+[data-theme="dark"] .header-cta,
+[data-theme="dark"] .button-dark,
+[data-theme="dark"] .submit-button {
+  background: #f1ede4;
+  border-color: #f1ede4;
+  color: #131211;
+}
+
+[data-theme="dark"] .header-cta:hover,
+[data-theme="dark"] .button-dark:hover,
+[data-theme="dark"] .submit-button:hover {
+  background: #e4dfd3;
+}
+
+[data-theme="dark"] .button-outline,
+[data-theme="dark"] :is(.email, .socials a, .footer-email) {
+  border-color: #4a453d;
+}
+
+[data-theme="dark"] .availability {
+  background: #232019;
+}
+
+[data-theme="dark"] .field input,
+[data-theme="dark"] .field textarea,
+[data-theme="dark"] .field select {
+  border-color: #3a362f;
+  color: #e8e3d8;
+}
+
+[data-theme="dark"] .field input::placeholder,
+[data-theme="dark"] .field textarea::placeholder {
+  color: #6d675e;
+}
+
+/* the warm-gray body copy, retuned for the dark ground */
+[data-theme="dark"] :is(
+    .section-label,
+    .logo-sub,
+    .eyebrow,
+    .hero-description,
+    .stat span,
+    .scroll-indicator,
+    .about-copy > p,
+    .about-list p,
+    .caption,
+    .service-number,
+    .service-card > p,
+    .service-card li,
+    .contact-copy > p,
+    .whatsapp-link,
+    .field label,
+    .success-message,
+    .footer,
+    .footer button,
+    .footer-link,
+    .footer-tagline,
+    .footer-bottom button,
+    .gallery-header p,
+    .gallery-count,
+    .copy-fallback,
+    .orbit-hint,
+    .orbit-note-kicker,
+    .orbit-note-copy,
+    .orbit-note-meta
+  ) {
+  color: var(--gray);
+}
+
+/* primary UI text stays bright */
+[data-theme="dark"] .nav button {
+  color: #d9d4ca;
+}
+
+/* polaroid borders go cream so the frames melt into the theme */
+[data-theme="dark"] .orbit-item img {
+  border-color: #f1ede4;
+}
+
+[data-theme="dark"] .orbit-chip {
+  background: rgba(241, 237, 228, 0.92);
+  color: #131211;
 }

@@ -19,11 +19,24 @@ npm run images   # regenerate optimized .webp assets from src-media/ originals v
 - Sticky header with mobile menu and smooth-scroll navigation
 - Hero with availability badge, stats and portrait
 - About + Services (portrait / editorial / weddings)
-- Portfolio as **nested galleries**: visual category tiles (Birthday /
-  Portrait / Editorial / Wedding) open a dedicated masonry gallery per
-  category, with hover overlays, a lightbox (prev/next + arrow keys) and
-  hash-based URLs (`#/gallery/wedding`) so the browser back button and
-  deep links work. All category/photo data lives in `src/data/galleries.js`.
+- **Portfolio as the Selected Works orbit**: one cover photograph per
+  topic (Birthday / Portrait / Editorial / Wedding) wheels around the
+  studio's own camera lens — a transparent cutout photograph wedged into
+  the wall (30% sliced off by the edge; original in `src-media/lens.png`).
+  Three frames share the stage — the featured one at the focus spot grows
+  larger than its two neighbours — scrolling rotates the wheel and a
+  gentle idle spin keeps it drifting, while a gold arc around the lens
+  counts laps. The note panel dynamically follows the featured topic, and
+  the only way to see the rest of a collection is through its frame (hover
+  for the "View gallery" chip, or use the Explore button) — which opens
+  the category's masonry gallery with hover overlays, a lightbox
+  (prev/next + arrow keys) and hash-based URLs (`#/gallery/wedding`) so
+  the browser back button and deep links work. All category/photo data
+  lives in `src/data/galleries.js`.
+- **Dark mode**: warm-charcoal theme (inverted cream, brass-gold accent)
+  via the header moon toggle — persisted in localStorage and applied
+  before first paint, so there is no flash of the wrong theme. Theme
+  tokens live in `src/App.css` (`:root` + `[data-theme="dark"]`).
 - "View more on Instagram" call-to-action after the grid
 - Contact section with inquiry form + WhatsApp / Instagram links
 - Full footer with quick nav, contact links and social icons

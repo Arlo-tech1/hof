@@ -5,7 +5,11 @@ import "./App.css";
 // 1.png (owner headshot) -> hero, 13.png (owner on set) -> about.
 // The portfolio photographs are organised per category in
 // src/data/galleries.js, which imports the work-*.webp frames.
-import heroPortrait from "../assets/media/hero-portrait.webp";
+// Hero portrait: owner-supplied `hero-portrait.jpg`, imported directly.
+import heroPortrait from "../assets/media/hero-portrait.jpg";
+// The orbit lens: owner-supplied photograph, compressed by sharp to a
+// transparent 900x506 webp (originals in src-media/lens.png).
+import lensImage from "../assets/media/lens.webp";
 import aboutOnset from "../assets/media/about-onset.webp";
 import { galleries, getGallery } from "./data/galleries.js";
 
@@ -45,16 +49,38 @@ function WhatsAppIcon() {
   );
 }
 
+/* ---- Selected Works orbit (wheel around a stationary lens) ---- */
+
+// One frame per portfolio topic — each gallery's cover photograph stands
+// in for its whole collection. The other photographs are only viewable
+// through that frame: click it (or the Explore button) to open the gallery.
+const orbitItems = galleries.map((gallery) => ({
+  galleryId: gallery.id,
+  galleryName: gallery.name,
+  photoCount: gallery.photos.length,
+  photo: {
+    id: `${gallery.id}-cover`,
+    src: gallery.cover,
+  },
+}));
+
+const ORBIT_COUNT = orbitItems.length;
+const ORBIT_STEP = 360 / ORBIT_COUNT; // degrees between neighbouring frames
+const ORBIT_FOCUS = 90; // 3 o'clock — the featured spot beside the note panel
+const ORBIT_SCROLL_SPAN = 360; // degrees the wheel turns across the sticky scroll
+const ORBIT_AUTO_SPEED = 7; // gentle idle spin, degrees per second
+const ORBIT_ARC_LENGTH = 2 * Math.PI * 54; // progress ring, r=54 in a 120-unit viewBox
+
 // ---- WhatsApp inquiry routing ----
 // SYB's WhatsApp number in international format, DIGITS ONLY (no "+", spaces
-// or dashes), e.g. "2348012345678". This is what makes the auto-prefill work:
+// or dashes), e.g. "23480123456". This is what makes the auto-prefill work:
 // "Send inquiry" opens https://wa.me/<number>?text=<inquiry> and the whole
 // message is already typed in — the visitor only presses send.
 //
 // Leave "" to fall back to the wa.me/message short link. WhatsApp does not
 // allow pre-filling text on short links, so in that mode the site copies the
 // composed inquiry to the clipboard instead — the visitor pastes and sends.
-const WHATSAPP_NUMBER = "2349034129327";
+const WHATSAPP_NUMBER = "2349034129372";
 const WHATSAPP_FALLBACK_URL = "https://wa.me/message/C7WBEDY73CBVF1";
 
 const services = [
@@ -98,6 +124,231 @@ function readGalleryHash() {
     : null;
 }
 
+function OrbitShowcase({ onOpenGallery }) {
+  const wrapRef = useRef(null);
+  const stageRef = useRef(null);
+  const arcRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(
+    Math.round(ORBIT_FOCUS / ORBIT_STEP) % ORBIT_COUNT
+  );
+
+  // One animation-frame loop drives the whole wheel: gentle idle spin plus
+  // scroll progress inside the tall wrapper, written straight to a CSS
+  // variable (no per-frame React renders). Layout is measured once and
+  // re-measured only on resize — per-frame layout reads are what make
+  // scroll-driven wheels stutter. React only hears about it when the
+  // featured frame — the one at the pointer — changes.
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    const stage = stageRef.current;
+
+    if (!wrap || !stage || typeof IntersectionObserver === "undefined") {
+      return undefined;
+    }
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    // Cached geometry: measured once, refreshed on resize/load only.
+    let wrapperTop = 0;
+    let scrollSpan = 1;
+
+    const measure = () => {
+      const rect = wrap.getBoundingClientRect();
+      wrapperTop = rect.top + window.scrollY;
+      scrollSpan = Math.max(rect.height - window.innerHeight, 1);
+    };
+
+    measure();
+    window.addEventListener("resize", measure);
+    window.addEventListener("load", measure);
+
+    let rafId = 0;
+    let running = false;
+    let lastTime = 0;
+    let autoAngle = 0;
+    let current = Math.round(ORBIT_FOCUS / ORBIT_STEP) % ORBIT_COUNT;
+
+    const frame = (now) => {
+      const delta = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      // Visitors who prefer reduced motion still get the scroll-driven
+      // rotation (it follows their own input); only the idle spin stops.
+      if (!reducedMotion.matches) autoAngle += ORBIT_AUTO_SPEED * delta;
+
+      const progress = Math.min(
+        Math.max((window.scrollY - wrapperTop) / scrollSpan, 0),
+        1
+      );
+      const angle = autoAngle + progress * ORBIT_SCROLL_SPAN;
+
+      stage.style.setProperty("--orbit-angle", `${angle.toFixed(2)}deg`);
+
+      // The gold lap counter arcing around the lens (loops per revolution).
+      if (arcRef.current) {
+        const lap = (angle % 360) / 360;
+        arcRef.current.style.strokeDashoffset = `${(
+          ORBIT_ARC_LENGTH * (1 - lap)
+        ).toFixed(1)}`;
+      }
+
+      const index =
+        ((Math.round((ORBIT_FOCUS - angle) / ORBIT_STEP) % ORBIT_COUNT) +
+          ORBIT_COUNT) %
+        ORBIT_COUNT;
+
+      if (index !== current) {
+        current = index;
+        setActiveIndex(index);
+      }
+
+      rafId = requestAnimationFrame(frame);
+    };
+
+    const start = () => {
+      if (running) return;
+
+      running = true;
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(frame);
+    };
+
+    const stop = () => {
+      if (!running) return;
+
+      running = false;
+      cancelAnimationFrame(rafId);
+    };
+
+    // Only burn frames while the wheel is anywhere near the viewport.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => (entry.isIntersecting ? start() : stop()));
+      },
+      { rootMargin: "120px" }
+    );
+
+    observer.observe(wrap);
+
+    return () => {
+      stop();
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("load", measure);
+    };
+  }, []);
+
+  const activeItem = orbitItems[activeIndex];
+  const activeGallery = getGallery(activeItem.galleryId);
+
+  return (
+    <div className="orbit" ref={wrapRef}>
+      <div className="orbit-sticky">
+        <div className="orbit-layout">
+          <div className="orbit-stage" ref={stageRef}>
+            <svg
+              className="orbit-progress"
+              viewBox="0 0 120 120"
+              aria-hidden="true"
+            >
+              <circle className="orbit-progress-track" cx="60" cy="60" r="54" />
+              <circle
+                ref={arcRef}
+                className="orbit-progress-arc"
+                cx="60"
+                cy="60"
+                r="54"
+                strokeDasharray={ORBIT_ARC_LENGTH}
+                strokeDashoffset={ORBIT_ARC_LENGTH}
+              />
+            </svg>
+            {/* the lens photograph — a transparent cutout, 30% beyond the wall */}
+            <img
+              className="orbit-lens"
+              src={lensImage}
+              alt=""
+              aria-hidden="true"
+              decoding="async"
+            />
+            <div className="orbit-ring">
+              {orbitItems.map((item, index) => {
+                const offset = (index - activeIndex + ORBIT_COUNT) % ORBIT_COUNT;
+                const isActive = offset === 0;
+                // Only three frames share the stage: the featured one and
+                // its two neighbours on the arc.
+                const isNear = offset === 1 || offset === ORBIT_COUNT - 1;
+
+                return (
+                  <button
+                    key={item.photo.id}
+                    type="button"
+                    className={`orbit-item${
+                      isActive ? " is-active" : isNear ? " is-near" : ""
+                    }`}
+                    style={{
+                      "--item-angle": `${(index * ORBIT_STEP).toFixed(2)}deg`,
+                      "--tilt": `${((index % 3) - 1) * 6}deg`,
+                    }}
+                    onClick={() => onOpenGallery(item.galleryId)}
+                    aria-label={`Explore the ${item.galleryName} collection — ${item.photoCount} photographs`}
+                  >
+                    <img
+                      src={item.photo.src}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+
+                    <span className="orbit-chip" aria-hidden="true">
+                      View gallery →
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <aside className="orbit-note">
+            <div className="orbit-note-card" key={activeItem.photo.id}>
+              <p className="orbit-note-kicker">Now showing</p>
+
+              <h3 className="orbit-note-title">{activeGallery.name}</h3>
+
+              <p className="orbit-note-copy">{activeGallery.description}</p>
+
+              <div className="orbit-note-meta">
+                <span>
+                  {activeGallery.photos.length}{" "}
+                  {activeGallery.photos.length === 1
+                    ? "photograph"
+                    : "photographs"}
+                </span>
+                <span>
+                  {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                  {String(ORBIT_COUNT).padStart(2, "0")}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                className="button button-dark orbit-note-cta"
+                onClick={() => onOpenGallery(activeGallery.id)}
+              >
+                Explore the {activeGallery.name.toLowerCase()} gallery
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+
+        <p className="orbit-hint">
+          Scroll to spin the wheel — click a frame to explore its collection
+        </p>
+      </div>
+    </div>
+  );
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   // null | "sent" | "copied" | "manual" — form-to-WhatsApp feedback states.
@@ -107,6 +358,17 @@ function App() {
   // Nested portfolio: null = category tiles view, otherwise a gallery id.
   const [activeGalleryId, setActiveGalleryId] = useState(readGalleryHash);
   const [lightboxIndex, setLightboxIndex] = useState(null);
+
+  // "light" | "dark" — <html data-theme> drives every color. The initial
+  // value is read off <html>, which index.html sets from localStorage
+  // before first paint to avoid a flash of the wrong theme.
+  const [theme, setTheme] = useState(() => {
+    if (typeof document === "undefined") return "light";
+
+    return document.documentElement.getAttribute("data-theme") === "dark"
+      ? "dark"
+      : "light";
+  });
 
   const activeGallery = getGallery(activeGalleryId);
   const lightboxPhoto = activeGallery
@@ -156,6 +418,23 @@ function App() {
       document.body.style.overflow = "";
     };
   }, [lightboxPhoto]);
+
+  // Apply and persist the theme; keep the browser UI bar in sync too.
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+
+    try {
+      window.localStorage.setItem("syb-theme", theme);
+    } catch (err) {
+      /* private browsing — the choice just won't persist */
+    }
+
+    const meta = document.querySelector('meta[name="theme-color"]');
+
+    if (meta) {
+      meta.setAttribute("content", theme === "dark" ? "#131211" : "#f4f1ea");
+    }
+  }, [theme]);
 
   // Lightbox keyboard controls: Esc closes, arrows step through the gallery.
   useEffect(() => {
@@ -311,21 +590,36 @@ function App() {
             <button onClick={() => scrollTo("contact")}>Contact</button>
           </nav>
 
-          <button
-            className="header-cta"
-            onClick={() => scrollTo("contact")}
-          >
-            Book a session
-          </button>
+          <div className="header-actions">
+            <button
+              className="header-cta"
+              onClick={() => scrollTo("contact")}
+            >
+              Book a session
+            </button>
 
-          <button
-            className={`menu-button ${menuOpen ? "active" : ""}`}
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
-          >
-            <span></span>
-            <span></span>
-          </button>
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              aria-label={
+                theme === "dark"
+                  ? "Switch to light mode"
+                  : "Switch to dark mode"
+              }
+            >
+              {theme === "dark" ? "☀" : "☾"}
+            </button>
+
+            <button
+              className={`menu-button ${menuOpen ? "active" : ""}`}
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label="Toggle menu"
+            >
+              <span></span>
+              <span></span>
+            </button>
+          </div>
 
         </div>
       </header>
@@ -608,73 +902,9 @@ function App() {
 
           ) : (
 
-            // ---- Main portfolio: one visual tile per category ----
+            // ---- Main portfolio: the orbit wheel is the showcase ----
 
-            <>
-
-              <div className="work-heading">
-
-                <h2>
-                  A quiet study of light and people.
-                </h2>
-
-                <p className="work-heading-note">
-                  Select a category to view the full collection.
-                </p>
-
-              </div>
-
-              <div className="category-tiles">
-
-                {galleries.map((gallery) => (
-
-                  <article
-                    className="category-tile"
-                    key={gallery.id}
-                    onClick={() => openGallery(gallery.id)}
-                  >
-
-                    <div className="category-tile-media">
-
-                      <img
-                        src={gallery.cover}
-                        alt={`${gallery.name} photography by SYB`}
-                        className="category-tile-image"
-                        loading="lazy"
-                        decoding="async"
-                      />
-
-                      <div className="category-tile-overlay">
-                        <span>View gallery</span>
-                        <span aria-hidden="true">↗</span>
-                      </div>
-
-                    </div>
-
-                    <div className="category-tile-info">
-                      <div>
-                        <h3>{gallery.name}</h3>
-                        <p>
-                          {gallery.photos.length}{" "}
-                          {gallery.photos.length === 1
-                            ? "photograph"
-                            : "photographs"}{" "}
-                          · {gallery.tagline}
-                        </p>
-                      </div>
-
-                      <span className="portfolio-arrow" aria-hidden="true">
-                        →
-                      </span>
-                    </div>
-
-                  </article>
-
-                ))}
-
-              </div>
-
-            </>
+            <OrbitShowcase onOpenGallery={openGallery} />
 
           )}
 
