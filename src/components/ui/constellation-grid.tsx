@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { useSiteTheme } from '../../lib/site-theme';
 
 type ConstellationGridProps = {
@@ -8,6 +9,7 @@ type ConstellationGridProps = {
   className?: string;
   style?: CSSProperties;
   density?: number;
+  global?: boolean;
 };
 
 type Point = { x: number; y: number; phase: number };
@@ -21,6 +23,7 @@ export default function ConstellationGrid({
   className = "",
   style,
   density = 64,
+  global = false,
 }: ConstellationGridProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -147,7 +150,17 @@ export default function ConstellationGrid({
     const leave = () => {
       pointer.x = -1000;
       pointer.y = -1000;
-      wake();
+      if (global && reducedMotion.matches) draw(0, true);
+      else wake();
+    };
+    const motionPreferenceChanged = () => {
+      if (reducedMotion.matches) {
+        active = false;
+        window.cancelAnimationFrame(frame);
+        draw(0, true);
+      } else {
+        wake();
+      }
     };
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
@@ -161,8 +174,14 @@ export default function ConstellationGrid({
 
     observer.observe(host);
     resizeObserver.observe(host);
-    host.addEventListener("pointermove", handlePointer, { passive: true });
-    host.addEventListener("pointerleave", leave, { passive: true });
+    if (global) {
+      window.addEventListener("pointermove", handlePointer, { passive: true });
+      window.addEventListener("blur", leave);
+      reducedMotion.addEventListener("change", motionPreferenceChanged);
+    } else {
+      host.addEventListener("pointermove", handlePointer, { passive: true });
+      host.addEventListener("pointerleave", leave, { passive: true });
+    }
     document.addEventListener("visibilitychange", wake);
     resize();
 
@@ -170,16 +189,20 @@ export default function ConstellationGrid({
       window.cancelAnimationFrame(frame);
       observer.disconnect();
       resizeObserver.disconnect();
+      window.removeEventListener("pointermove", handlePointer);
+      window.removeEventListener("blur", leave);
+      reducedMotion.removeEventListener("change", motionPreferenceChanged);
       host.removeEventListener("pointermove", handlePointer);
       host.removeEventListener("pointerleave", leave);
       document.removeEventListener("visibilitychange", wake);
     };
-  }, [density, theme]);
+  }, [density, global, theme]);
 
-  return (
+  const canvasLayer = (
     <div ref={hostRef} className={`constellation-grid ${className}`} style={style}>
       <canvas ref={canvasRef} className="constellation-canvas" aria-hidden="true" />
       {children ? <div className="constellation-content">{children}</div> : null}
     </div>
   );
+  return global ? createPortal(canvasLayer, document.body) : canvasLayer;
 }

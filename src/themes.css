@@ -16,11 +16,36 @@
   --site-muted: #b2babb;
   --site-rule: #ffffff35;
 }
-html, body, .site-shell, .work-section, .about-section, .contact-section, .services-constellation, .hof-footer-composition {
+html, body {
   background: var(--site-surface);
   color: var(--site-ink);
 }
-.home-iris .iris-frame { background: var(--site-surface); }
+.site-shell {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  background: transparent;
+}
+.work-section, .about-section, .contact-section, .services-section, .hof-footer-composition,
+.home-iris, .home-iris .iris-frame, .elias-hero.ea-hero {
+  background: transparent;
+}
+.about-section, .contact-section { color: var(--site-ink); }
+.site-constellation-background {
+  position: fixed !important;
+  z-index: 0 !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: .46;
+}
+.site-constellation-background .constellation-canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
 .contact-section, .hof-menu-overlay { color-scheme: inherit; }
 .section-summary, .collection-heading > p:last-child, .about-description, .about-list li,
 .contact-intro > p:not(.section-kicker), .service-row p, .service-detail, .field label,
@@ -43,7 +68,7 @@ html, body, .site-shell, .work-section, .about-section, .contact-section, .servi
 }
 .elias-hero.ea-hero .text-ea-ink { color: var(--site-ink); }
 .elias-hero.ea-hero .text-ea-muted { color: var(--site-muted); }
-.elias-hero.ea-hero .ea-figure::after { background: var(--site-panel); }
+.elias-hero.ea-hero .ea-figure::after { background: color-mix(in srgb, var(--site-panel) 42%, transparent); }
 .elias-hero.ea-hero .ea-letter-sheet { --color-ea-ink: #131516; --color-ea-page: #fff; --color-ea-muted: #666e70; }
 .elias-hero.ea-hero .ea-letter-sheet .text-ea-ink { color: #131516; }
 
@@ -76,12 +101,12 @@ html, body, .site-shell, .work-section, .about-section, .contact-section, .servi
 .hof-interest label span { color: var(--site-ink); border-color: var(--site-rule); }
 .hof-interest input:checked + span { color: var(--site-surface); background: var(--site-ink); }
 
-body .hof-footer-composition .tpf-root { background: var(--site-surface) !important; color: var(--site-ink) !important; }
+body .hof-footer-composition .tpf-root { background: transparent !important; color: var(--site-ink) !important; }
 body .hof-footer-composition .tpf-h, body .hof-footer-composition .tpf-tag,
 body .hof-footer-composition .tpf-a, .hof-halftone-footer .hwf-brand strong { color: var(--site-ink); }
 body .hof-footer-composition .tpf-p, body .hof-footer-composition .tpf-ct,
 .hof-footer-composition .tpf-tag span:last-child, .hof-halftone-footer .hwf-brand span { color: var(--site-muted); }
-.hof-footer-composition .tpf-bottom { background: var(--site-surface); border-color: var(--site-rule); }
+.hof-footer-composition .tpf-bottom { background: transparent; border-color: var(--site-rule); }
 :root:not([data-theme='dark']) .hof-footer-composition .tpf-mark img { filter: invert(1); }
 .hof-halftone-footer { border-color: var(--site-rule); }
 

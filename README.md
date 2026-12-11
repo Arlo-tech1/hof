@@ -27,7 +27,7 @@ npm run preview
 - `src/data/galleries.js` supplies the real portfolio photographs. Photos marked `placeholder: true` are excluded from interactive photo collections.
 - `assets/media/hero-portrait-cutout.webp` is the transparent hero portrait.
 
-The page includes the fan preloader, Elias inspired hero, constellation mesh, iris reveal, orbit slider, glass folders and combined footer. The brand palette is teal #008080, red #EF233C, black #131516 and white #FFFFFF.
+The page includes the fan preloader, Elias inspired hero, a persistent animated constellation mesh behind the full page, iris reveal, orbit slider, glass folders and combined footer. The mesh follows the saved light or dark theme and responds to the pointer across the page. The brand palette is teal #008080, red #EF233C, black #131516 and white #FFFFFF.
 
 ## Updating content
 

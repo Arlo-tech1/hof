@@ -64,7 +64,7 @@ export default function SiteNavigation({ ready, onInquiry, formLabel, feedback }
       frame = 0;
       const sections = [...document.querySelectorAll<HTMLElement>('[data-nav-theme]')];
       const active = sections.reverse().find(section => { const box = section.getBoundingClientRect(); return box.top <= 92 && box.bottom > 92; });
-      setTheme(active?.dataset.navTheme === 'dark' ? 'dark' : appearance);
+      setTheme(appearance === 'dark' || active?.dataset.navTheme === 'dark' ? 'dark' : 'light');
     };
     const wake = () => { if (!frame) frame = requestAnimationFrame(update); };
     window.addEventListener('scroll', wake, { passive: true }); window.addEventListener('resize', wake); update();

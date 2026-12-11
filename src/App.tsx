@@ -172,6 +172,7 @@ export default function App() {
 
   const site = (
     <div className="site-shell">
+      <ConstellationGrid global className="site-constellation-background" />
       <PageMotion enabled={heroReady} locked={!!lightbox} />
       <SiteNavigation ready={heroReady} onInquiry={handleSubmit} formLabel={formLabel} feedback={<InquiryFeedback status={submitted} text={inquiryText} id='nav-copy-fallback' />} />
       <main>
@@ -222,7 +223,7 @@ export default function App() {
             alt: "A wedding portrait from the House of Fatoba collection",
           }}
           length={1.25}
-          ground="var(--site-surface)"
+          ground="transparent"
           ink="var(--site-ink)"
           className="home-iris"
         >
@@ -273,7 +274,6 @@ export default function App() {
           </div>
         </section>
 
-        <ConstellationGrid className="services-constellation">
         <section className="services-section" id="services" aria-labelledby="services-title" data-nav-theme='light' data-section-flow>
           <div className="section-heading services-heading" data-flow-content>
             <div>
@@ -295,7 +295,6 @@ export default function App() {
           </div>
         </section>
 
-        </ConstellationGrid>
         <section className="contact-section" id="contact" aria-labelledby="contact-title" data-nav-theme='light' data-section-flow>
           <div className="contact-intro">
             <p className="section-kicker" data-reveal><span /> GET IN TOUCH</p>
