@@ -1,72 +1,50 @@
-# SYB — Photographer Portfolio
+# HOF - House of Fatoba
 
-One-page portfolio site for photographer SYB, built with **React 18 + Vite 5**.
-Editorial cream-and-black design: Playfair Display + DM Sans, portfolio grid
-with hover overlays and lightbox, contact form, WhatsApp & Instagram links.
+Photography portfolio built with React, TypeScript, Vite, Tailwind CSS, Motion and Lucide.
 
-## Quick start
+## Run locally
 
-```bash
-npm install      # installs React, Vite, @vitejs/plugin-react (+ sharp for the image pipeline)
-npm run dev      # dev server with HMR -> http://localhost:5173
-npm run build    # production build -> dist/
-npm run preview  # preview the production build
-npm run images   # regenerate optimized .webp assets from src-media/ originals via sharp
+```sh
+npm install
+npm run dev
 ```
 
-## Sections
+Open the URL printed by Vite, normally http://localhost:5173/.
 
-- Sticky header with mobile menu and smooth-scroll navigation
-- Hero with availability badge, stats and portrait
-- About + Services (portrait / editorial / weddings)
-- **Portfolio as the Selected Works orbit**: one cover photograph per
-  topic (Birthday / Portrait / Editorial / Wedding) wheels around the
-  studio's own camera lens — a transparent cutout photograph wedged into
-  the wall (30% sliced off by the edge; original in `src-media/lens.png`).
-  Three frames share the stage — the featured one at the focus spot grows
-  larger than its two neighbours — scrolling rotates the wheel and a
-  gentle idle spin keeps it drifting, while a gold arc around the lens
-  counts laps. The note panel dynamically follows the featured topic, and
-  the only way to see the rest of a collection is through its frame (hover
-  for the "View gallery" chip, or use the Explore button) — which opens
-  the category's masonry gallery with hover overlays, a lightbox
-  (prev/next + arrow keys) and hash-based URLs (`#/gallery/wedding`) so
-  the browser back button and deep links work. All category/photo data
-  lives in `src/data/galleries.js`.
-- **Dark mode**: warm-charcoal theme (inverted cream, brass-gold accent)
-  via the header moon toggle — persisted in localStorage and applied
-  before first paint, so there is no flash of the wrong theme. Theme
-  tokens live in `src/App.css` (`:root` + `[data-theme="dark"]`).
-- "View more on Instagram" call-to-action after the grid
-- Contact section with inquiry form + WhatsApp / Instagram links
-- Full footer with quick nav, contact links and social icons
-
-## Structure
-
-```
-index.html                  entry HTML (fonts, favicons, #root)
-src/main.jsx                React root
-src/App.jsx                 all sections, portfolio views, lightbox
-src/App.css                 design tokens + all styles (cream/editorial theme)
-src/data/galleries.js       portfolio categories + photo lists (add photos here)
-assets/media/               optimized .webp images used by the site
-scripts/optimize-images.js  sharp pipeline (run via `npm run images`)
-scripts/generate-teaser-frames.mjs  regenerates the Wedding placeholder frames
-src-media/                  full-resolution originals (local only, not committed)
-public/                     favicons + site.webmanifest
+```sh
+npx tsc --noEmit
+npm run build
+npm run preview
 ```
 
-## Notes
+## Project structure
 
-- **Deploy:** `npm run build` → upload `dist/`. The production base is relative
-  (`./`), so it works from subfolders — GitHub Pages project sites, cPanel, etc.
-- **Social links** point to Instagram (`@_syb_photography`) and WhatsApp.
-- **Contact form** submits straight to WhatsApp — inquiries open
-  `wa.me/<WHATSAPP_NUMBER>` in `src/App.jsx` with the whole message
-  pre-filled, so no backend is needed.
-- **Adding portfolio photos:** drop originals into `src-media/`, run
-  `npm run images`, then list the new `.webp` in the matching gallery in
-  `src/data/galleries.js`. The Wedding gallery's two branded "coming soon"
-  frames are placeholders (`placeholder: true`) — swap them for real
-  photographs when the session is delivered.
+- `src/main.tsx` loads the HOF application in `src/App.tsx`.
+- `src/components/ui/` contains the supplied animation and interaction components. The `@/components/ui` alias keeps registry imports consistent with the shadcn structure.
+- `src/components/site-footer.tsx` combines the Tuck Pile layout with the Halftone HOF wordmark.
+- `src/index.css` contains Tailwind and the site's styles and colour tokens.
+- `components.json` configures shadcn paths for this Vite application; React Server Components are disabled.
+- `src/data/galleries.js` supplies the real portfolio photographs. Photos marked `placeholder: true` are excluded from interactive photo collections.
+- `assets/media/hero-portrait-cutout.webp` is the transparent hero portrait.
 
+The page includes the fan preloader, Elias inspired hero, constellation mesh, iris reveal, orbit slider, glass folders and combined footer. The brand palette is teal #008080, red #EF233C, black #131516 and white #FFFFFF.
+
+## Updating content
+
+Edit galleries in `src/data/galleries.js`, adding imported photo files from `assets/media/`. Run `npm run images` to use the existing Sharp image pipeline when originals are available. Contact details remain the photographer's existing email, Instagram and WhatsApp. Inquiries open WhatsApp with the form contents ready to send.
+
+The older `src/App.jsx` is retained as a historical reference; the active entry explicitly imports `src/App.tsx`.
+
+## Portfolio and booking
+
+The orbit slider uses the supplied circle reveal and pauses off screen, in hidden tabs, while focused, or while a photo viewer is open. Visitors can pause autoplay, use arrows or swipes, and open the complete photograph. Only neighbouring slider images are preloaded.
+
+Collections use the original Glass Folder Cards component. The frosted panels open onto real photo sheets; the menu and the collection arrow also open the photo viewer. The viewer supports Escape, arrow keys, touch swipes, thumbnails, focus containment, and return to the selected photo button.
+
+Both inquiry forms collect an optional shoot date and a required location, which are included in the WhatsApp draft. A blocked popup falls back to copying the draft or showing selectable text. Preparing an inquiry does not send it automatically.
+
+The vector H.O.F Studio marks in `public/hof-mark.svg` and `public/hof-mark-white.svg` follow the supplied typographic reference. The navigation uses the same outlined glyphs in `src/components/brand-glyphs.ts`. The dotted footer uses a clear sans serif F and keeps every letter visible; its interactive print pile contains the photographer's own contact sheet.
+
+The hero WebP preserves transparency and uses lossless compression (about 951 KB versus the 1.59 MB PNG). Typography is consolidated around Figtree, Playfair Display, Inter, and IBM Plex Mono.
+
+The sun/moon control beside Let's talk switches the entire page between light and dark palettes. The choice is saved locally as `hof-theme-v1`; first-time visits use light mode. Theme tokens and responsive controls live in `src/themes.css`. The floating back-to-top control appears after scrolling and uses the same smooth navigation, with immediate movement for reduced-motion preferences.

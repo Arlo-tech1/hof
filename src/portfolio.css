@@ -1,0 +1,74 @@
+.site-shell .hof-orbit-slider { height: min(900px, 92svh); min-height: 620px; }
+.hof-logo .hof-logo-svg { display: block; width: 100px; height: 44px; }
+.hof-site-header .hof-logo { padding: 0; }
+.hof-footer-composition .tpf-mark { width: 90px; height: 40px; }
+.hof-footer-composition .tpf-mark img { width: 90px; height: 40px; }
+.field-optional, .field small { color: #71797b; font-size: 11px; font-weight: 400; }
+.contact-section, .hof-menu-overlay { color-scheme: light; }
+.hof-menu-date > label, .hof-menu-location > label { display: block; margin: 10px 0 0; }
+.hof-menu-date label span { font-size: 9px; text-transform: none; letter-spacing: 0; }
+.form-feedback a { text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 1024px) { .hof-menu-inquiry .hof-menu-date, .hof-menu-inquiry .hof-menu-location { grid-column: auto; } }
+@media (max-width: 359px) { .hof-logo .hof-logo-svg { width: 76px; height: 36px; } }
+.orbit-slider .orbit-title { max-width: 11ch; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(3rem, 6vw, 6rem); font-weight: 500; }
+.orbit-slider .orbit-hud { padding: clamp(24px, 5vw, 72px); }
+.orbit-slider .orbit-shade { background: linear-gradient(0deg, #131516b8 0%, #13151635 29%, transparent 58%); }
+.orbit-controls > button { background: #13151680; border: 1px solid #ffffff40; }
+.collection-card .gf-root[data-open] .gf-sheet:hover, .collection-card .gf-root[data-open] .gf-sheet:focus-visible { z-index: 20 !important; }
+.orbit-open { display: flex; align-items: center; gap: 9px; margin-top: 22px; padding: 9px 0; border: 0; border-bottom: 1px solid #ffffff70; background: transparent; color: #fff; font-size: 12px; cursor: pointer; }
+.orbit-pause { display: grid; width: 44px; height: 44px; place-items: center; background: #ffffff22; border-radius: 50%; color: #fff; border: 1px solid #ffffff30; cursor: pointer; backdrop-filter: blur(10px); }
+.orbit-load-error { position: absolute; top: 22px; left: 22px; z-index: 6; padding: 12px; background: #131516e8; font-size: 13px; }
+.collection-card { width: 100%; min-width: 0; max-width: 340px; margin-inline: auto; padding-top: 12px; }
+.collection-card-caption { display: flex; gap: 16px; align-items: center; justify-content: space-between; border-top: 1px solid #ffffff25; margin-top: 24px; padding-top: 20px; }
+.collection-card-caption p { font-size: 14px; line-height: 1.45; margin: 0 0 5px; }
+.collection-card-caption span { font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: #ffffff80; }
+.collection-card-caption button { display: grid; width: 42px; height: 42px; flex: none; place-items: center; border: 1px solid #ffffff40; border-radius: 50%; background: transparent; cursor: pointer; transition: color .25s, background .25s; }
+.collection-card-caption button:hover { background: #008080; border-color: #008080; }
+.collections-bottom { display: flex; align-items: center; justify-content: space-between; gap: 24px; border-top: 1px solid #ffffff20; padding-top: 24px; margin-top: 42px; }
+.collections-bottom p { display: flex; gap: 10px; align-items: center; color: #ffffff90; font-size: 12px; line-height: 1.6; }
+.collections-bottom .instagram-more { margin-top: 0; flex: none; }
+.photo-viewer { position: fixed; inset: 0; z-index: 200; height: 100dvh; padding: 20px clamp(18px, 4vw, 60px) 18px; background: #101213; color: #fff; display: grid; grid-template-rows: auto minmax(0,1fr) auto auto; gap: 15px; animation: viewer-arrive .25s ease; }
+@keyframes viewer-arrive { from { opacity: 0; } }
+.viewer-top { display: flex; align-items: center; gap: 25px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .05em; }
+.viewer-top > span:first-child { margin-right: auto; }
+.viewer-top i, .viewer-details i { color: #008080; font-style: normal; margin: 0 8px; }
+.viewer-counter { color: #ffffff90; }
+.photo-viewer button { flex: none; color: #fff; cursor: pointer; }
+.viewer-close, .viewer-prev, .viewer-next { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #ffffff35; background: #ffffff08; border-radius: 50%; }
+.viewer-stage { position: relative; display: flex; align-items: center; justify-content: center; min-height: 0; touch-action: pan-y; }
+.viewer-stage > img { display: block; max-width: calc(100% - 120px); width: auto; height: 100%; object-fit: contain; opacity: .35; transition: opacity .2s; }
+.viewer-stage > img.is-loaded { opacity: 1; }
+.viewer-prev, .viewer-next { position: absolute; top: 50%; translate: 0 -50%; }
+.viewer-prev { left: 0; } .viewer-next { right: 0; }
+.viewer-details { display: flex; align-items: end; justify-content: space-between; gap: 20px; width: min(100%, 980px); margin-inline: auto; }
+.viewer-details h2 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(19px,2.2vw,29px); font-weight: 500; }
+.viewer-details p { margin: 5px 0 0; color: #ffffff80; font-size: 11px; }
+.viewer-details > span { font-family: 'IBM Plex Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: .1em; color: #ffffff65; }
+.viewer-filmstrip { display: flex; gap: 8px; overflow-x: auto; max-width: 100%; justify-self: center; padding: 6px 2px 0; }
+.viewer-filmstrip button { width: 44px; height: 52px; border: 1px solid transparent; background: none; padding: 2px; opacity: .5; }
+.viewer-filmstrip button[aria-current=true] { border-color: #fff; opacity: 1; }
+.viewer-filmstrip img { height: 100%; width: 100%; object-fit: cover; }
+.viewer-single { color: #ffffff65; text-align: center; font-size: 11px; margin: 4px 0; }
+.photo-viewer button:focus-visible, .orbit-slider button:focus-visible, .collection-card button:focus-visible { outline: 2px solid #008080; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .orbit-pause { display: none; } }
+@media (min-width: 761px) and (max-width: 1000px) {
+ .site-shell .contact-section { grid-template-columns: 1fr; gap: 48px; padding-block: 90px; }
+ .site-shell .service-row { grid-template-columns: 40px minmax(140px, 1fr) minmax(220px, 1.4fr) 25px; }
+ .service-row .service-detail { display: none; }
+ .site-shell .folder-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 760px) {
+ .site-shell .hof-orbit-slider { height: 86svh; min-height: 610px; }
+ .orbit-slider .orbit-hud { padding: 24px 20px; gap: 18px; }
+ .orbit-slider .orbit-copy { width: 100%; }
+ .orbit-slider .orbit-title { max-width: 11ch; font-size: clamp(2.55rem, 10vw, 4rem); }
+ .orbit-controls { margin-left: auto; }
+ .orbit-open { margin-top: 13px; }
+ .collections-bottom { align-items: flex-start; flex-direction: column; gap: 10px; }
+ .photo-viewer { padding: 12px 14px 15px; gap: 12px; }
+ .viewer-top { font-size: 9px; gap: 10px; }
+ .viewer-stage > img { max-width: 100%; }
+ .viewer-prev, .viewer-next { top: auto; bottom: 10px; translate: none; background: #131516b0; backdrop-filter: blur(10px); }
+ .viewer-details > span { display: none; }
+ .viewer-details h2 { font-size: 21px; }
+}

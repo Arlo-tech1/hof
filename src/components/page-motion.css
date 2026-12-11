@@ -1,0 +1,11 @@
+.motion-title-line { display: block; overflow: clip; padding-bottom: .15em; margin-bottom: -.15em; }
+.motion-title-inner { display: block; }
+.motion-pending { opacity: 0; }
+[data-flow-content] { translate: 0 calc(var(--section-exit, 0) * 7vh); opacity: calc(1 - var(--section-exit, 0) * .35); }
+[data-parallax] { overflow: hidden; }
+.about-image-wrap[data-parallax] > img { height: calc(100% + 60px); max-width: none; margin-top: -30px; translate: 0 var(--image-drift, 0px); }
+section[id], [id='collections'], [id='work'] { scroll-margin-top: 88px; }
+@media (prefers-reduced-motion: reduce) {
+ .motion-pending { opacity: 1; }
+ [data-flow-content], [data-parallax] > img { translate: none; opacity: 1; }
+}

@@ -1,0 +1,112 @@
+.hof-site-header { --nav-ink: #131516; --nav-surface: #fff; position: fixed; inset: 0 0 auto; z-index: 100; color: var(--nav-ink); opacity: 0; visibility: hidden; transition: color .5s, opacity .7s; font-family: 'Figtree', Arial, sans-serif; }
+.hof-site-header.is-ready { opacity: 1; visibility: visible; }
+.hof-site-header.is-menu-open::before { background: transparent; backdrop-filter: none; }
+.hof-site-header[data-theme=dark] { --nav-ink: #fff; --nav-surface: #131516; }
+.hof-site-header::before { content: ''; position: absolute; inset: 0; background: color-mix(in srgb, var(--nav-surface) 82%, transparent); backdrop-filter: blur(18px); transition: background .5s; }
+.hof-header-inner { position: relative; height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(20px, 2.5vw, 44px); }
+.hof-header-brand, .hof-header-actions { display: flex; align-items: center; gap: 16px; }
+.hof-site-header .hof-logo { color: inherit; min-width: 96px; padding: 0; }
+.hof-site-header .hof-logo-main { font-size: 33px; }
+.hof-site-header .hof-logo-frame { display: none; }
+.hof-site-header .hof-logo-name { font-size: 6px; margin-top: 4px; }
+.hof-header-divider { height: 18px; width: 1px; background: currentColor; opacity: .25; }
+.hof-availability { display: flex; align-items: center; gap: 12px; position: relative; }
+.hof-availability-circle { width: 40px; height: 40px; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: 50%; display: grid; place-items: center; }
+.hof-availability-tip { display: flex; align-items: center; gap: 8px; background: #fff; color: #131516; border: 1px solid #1315160a; border-radius: 30px; padding: 10px 14px; font-size: 12px; white-space: nowrap; }
+.hof-availability-tip i { width: 7px; height: 7px; border-radius: 50%; background: #16bd68; box-shadow: 0 0 0 0 #16bd6840; animation: hof-available 2.8s infinite; }
+@keyframes hof-available { 65% { box-shadow: 0 0 0 5px #16bd6800; } }
+.hof-header-nav { position: absolute; left: 50%; translate: -50% 0; }
+.hof-header-nav > ul { display: flex; align-items: center; gap: 40px; list-style: none; margin: 0; padding: 0; }
+.hof-header-nav > ul > li > a { font-size: 15px; opacity: .7; padding: 15px 0; display: block; transition: opacity .3s; }
+.hof-header-nav > ul > li > a:hover, .hof-header-nav > ul > li > a:focus-visible { opacity: 1; }
+.hof-roll { display: inline-block; vertical-align: middle; overflow: clip; line-height: 1.3; }
+.hof-roll-char { display: inline-block; position: relative; transition: transform .65s cubic-bezier(.16,1,.3,1); transition-delay: calc(var(--i) * 16ms); }
+.hof-roll-char::after { content: attr(data-char); position: absolute; top: 100%; left: 0; }
+a:hover .hof-roll-char, a:focus-visible .hof-roll-char { transform: translateY(-100%); }
+.hof-talk-button { display: inline-flex; gap: 15px; height: 40px; align-items: center; justify-content: space-between; border-radius: 40px; border: 0; padding: 4px 4px 4px 18px; background: var(--nav-ink, #131516); color: var(--nav-surface, #fff); font-size: 12px; letter-spacing: .02em; cursor: pointer; transition: gap .4s; }
+.hof-talk-button > span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #EF233C; color: #fff; overflow: hidden; }
+.hof-talk-button:hover { gap: 21px; }
+.hof-talk-button:hover svg { animation: hof-arrow .45s cubic-bezier(.16,1,.3,1); }
+@keyframes hof-arrow { 45% { transform: translate(125%,-125%); } 46% { transform: translate(-125%,125%); } }
+.hof-menu-button { width: 44px; height: 44px; border: 0; background: transparent; color: inherit; display: grid; place-items: center; cursor: pointer; margin-right: -8px; }
+.hof-menu-button > span { display: block; position: relative; width: 28px; height: 12px; }
+.hof-menu-button i { position: absolute; height: 1.5px; width: 100%; top: 0; right: 0; background: currentColor; transition: transform .7s cubic-bezier(.16,1,.3,1), width .5s; }
+.hof-menu-button i + i { top: auto; bottom: 0; width: 60%; }
+.hof-menu-button:hover i + i { width: 100%; }
+.hof-menu-button[aria-expanded=true] i { transform: translateY(5.25px) rotate(45deg); }
+.hof-menu-button[aria-expanded=true] i + i { width: 100%; transform: translateY(-5.25px) rotate(-45deg); }
+.hof-nav-drop { position: relative; }
+.hof-mega-panel { position: absolute; top: 100%; left: 50%; translate: -50% 0; width: min(776px, 90vw); background: #fff; color: #131516; border: 1px solid #13151608; border-radius: 20px; padding: 30px; visibility: hidden; opacity: 0; transform: translateY(12px); transition: opacity .3s, transform .45s cubic-bezier(.16,1,.3,1), visibility .3s; box-shadow: 0 20px 50px #1315160a; }
+.hof-nav-drop:hover .hof-mega-panel, .hof-nav-drop:focus-within .hof-mega-panel { opacity: 1; visibility: visible; transform: translateY(0); }
+.hof-mega-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.hof-menu-label { margin: 0 0 20px; font-size: 11px; text-transform: uppercase; letter-spacing: .16em; color: #6c7478; font-weight: 500; }
+.hof-mega-grid ul, .hof-menu-services ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 14px; }
+.hof-mega-grid a:hover, .hof-menu-services a:hover { color: #008080; }
+.hof-mega-all { display: flex; align-items: center; gap: 10px; font-size: 13px; border-top: 1px solid #13151615; padding-top: 20px; margin-top: 28px; }
+.hof-mega-all svg { color: #EF233C; }
+.hof-menu-overlay { --nav-ink: #131516; --nav-surface: #fff; position: fixed; inset: 0; z-index: 99; color: #131516; background: rgba(230,234,233,.98); backdrop-filter: blur(24px); opacity: 0; clip-path: inset(0 0 100% 0 round 0 0 40px 40px); transition: clip-path .75s cubic-bezier(.76,0,.24,1), opacity .5s; font-family: 'Figtree', Arial, sans-serif; }
+.hof-menu-overlay.is-open { opacity: 1; clip-path: inset(0 0 0 0 round 0); animation: hof-menu-in .75s cubic-bezier(.76,0,.24,1) both; }
+@keyframes hof-menu-in { from { opacity: 0; clip-path: inset(0 0 100% 0 round 0 0 40px 40px); } to { opacity: 1; clip-path: inset(0 0 0 0 round 0); } }
+.hof-menu-scroll { height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 130px clamp(20px,3vw,48px) 28px; display: flex; flex-direction: column; }
+.hof-menu-layout { display: grid; grid-template-columns: .8fr 1.3fr 1fr; gap: clamp(36px,5vw,90px); flex: 1; }
+.hof-menu-links ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.hof-menu-links .hof-menu-label { border-bottom: 1px solid #13151625; padding-bottom: 15px; }
+.hof-menu-links li { opacity: 0; transform: translateY(24px); transition: opacity .45s, transform .7s cubic-bezier(.16,1,.3,1); transition-delay: calc(var(--i) * 35ms); }
+.hof-menu-overlay.is-open .hof-menu-links li { opacity: 1; transform: translateY(0); animation: hof-menu-link-in .8s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(100ms + var(--i) * 35ms); }
+@keyframes hof-menu-link-in { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+.hof-menu-links a { font-size: clamp(23px, 2.4vw, 40px); line-height: 1.35; }
+.hof-menu-services { display: grid; grid-template-columns: repeat(2, 1fr); align-content: start; gap: 45px 30px; }
+.hof-menu-services .hof-menu-label { border-bottom: 1px solid #13151625; padding-bottom: 15px; }
+.hof-menu-inquiry h2 { font-weight: 500; font-size: 28px; letter-spacing: -.03em; margin: 0 0 25px; }
+.hof-menu-inquiry form { display: grid; gap: 14px; }
+.hof-menu-inquiry input, .hof-menu-inquiry select, .hof-menu-inquiry textarea { border: 0; border-bottom: 1px solid #13151635; padding: 12px 0; border-radius: 0; background: transparent; color: #131516; outline-offset: 4px; font: inherit; width: 100%; }
+.hof-menu-inquiry label:not(.sr-only) { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; margin-top: 10px; }
+.hof-menu-inquiry .hof-talk-button { width: max-content; margin-top: 10px; }
+.hof-menu-response { font-size: 12px; color: #667072; }
+.hof-interest { border: 0; margin: 12px 0 5px; padding: 0; min-width: 0; }
+.hof-interest legend { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 12px; }
+.hof-interest > div { display: flex; flex-wrap: wrap; gap: 7px; }
+.hof-menu-inquiry .hof-interest label { margin: 0; font-size: 12px; letter-spacing: 0; text-transform: none; cursor: pointer; }
+.hof-interest label > span { display: block; padding: 6px 12px; border: 1px solid #13151625; border-radius: 30px; transition: background .25s, color .25s; }
+.hof-interest input:checked + span { background: #131516; color: #fff; }
+.hof-interest input:focus-visible + span { outline: 2px solid #008080; outline-offset: 3px; }
+.hof-menu-bottom { display: flex; align-items: center; gap: 30px; margin-top: 55px; border-top: 1px solid #13151620; padding-top: 22px; font-size: 12px; color: #667072; }
+.hof-menu-bottom > div { display: flex; gap: 20px; margin-left: auto; }
+.hof-menu-bottom a { display: inline-flex; align-items: center; gap: 7px; }
+.hof-skip { position: absolute; left: 20px; top: -80px; z-index: 2; background: #131516; color: #fff; border-radius: 30px; padding: 15px; }
+.hof-skip:focus { top: 10px; }
+@media (min-width: 1024px) {
+ .hof-menu-overlay { inset: 72px 18px 12px; border-radius: 22px 0 22px 22px; background: rgba(230,234,233,.94); }
+ .hof-menu-scroll { padding: clamp(70px,15vh,150px) 36px 25px; }
+ .hof-menu-layout { grid-template-columns: minmax(0,1.8fr) minmax(120px,.47fr) minmax(0,2fr); grid-template-areas: 'inquiry links services'; gap: 32px; align-content: start; }
+ .hof-menu-inquiry { grid-area: inquiry; align-self: start; border-radius: 22px; background: #ffffffd9; padding: 28px; }
+ .hof-menu-inquiry .hof-menu-label { margin-bottom: 12px; letter-spacing: 0; text-transform: none; font-size: 13px; }
+ .hof-menu-inquiry h2 { margin-bottom: 35px; font-size: 30px; }
+ .hof-menu-inquiry form { grid-template-columns: 1fr 1fr; column-gap: 25px; }
+ .hof-menu-inquiry form > * { grid-column: 1 / -1; }
+ .hof-menu-inquiry #nav-name, .hof-menu-inquiry #nav-email { grid-column: auto; }
+ .hof-menu-links { grid-area: links; }
+ .hof-menu-links a { font-size: 20px; }
+ .hof-menu-links ul { gap: 5px; }
+ .hof-menu-services { grid-area: services; }
+ .hof-menu-services ul { font-size: 20px; line-height: 1.5; gap: 2px; }
+ .hof-site-header.is-menu-open .hof-menu-button { background: #e6eae9; color: #131516; width: 66px; height: 62px; border-radius: 18px 18px 0 0; align-self: flex-end; }
+ .hof-site-header.is-menu-open[data-base-theme=dark] { --nav-ink: #fff; --nav-surface: #131516; }
+}
+@media (max-width: 1199px) { .hof-availability-tip { position: absolute; left: 0; top: 48px; opacity: 0; visibility: hidden; transition: opacity .3s; } .hof-availability:hover .hof-availability-tip, .hof-availability:focus-visible .hof-availability-tip { opacity: 1; visibility: visible; } }
+@media (max-width: 1023px) { .hof-header-nav { display: none; } .hof-menu-layout { grid-template-columns: 1fr 1fr; } .hof-menu-inquiry { grid-column: 1/-1; max-width: 600px; width: 100%; } .hof-menu-links a { font-size: 26px; } }
+@media (max-width: 639px) {
+ .hof-header-inner { height: 72px; padding-inline: 16px; } .hof-header-brand { gap: 12px; } .hof-header-actions { gap: 12px; } .hof-header-actions > .hof-talk-button { display: inline-flex; }
+ .hof-site-header .hof-logo { min-width: 91px; } .hof-site-header .hof-logo-main { font-size: 30px; } .hof-availability-circle { width: 38px; height: 38px; }
+ .hof-menu-scroll { padding: 105px 17px 25px; } .hof-menu-layout { grid-template-columns: 1fr; gap: 42px; } .hof-menu-links a { font-size: 18px; } .hof-menu-links ul { gap: 3px; } .hof-menu-services { grid-template-columns: 1fr; gap: 36px; } .hof-menu-services ul { font-size: 16px; gap: 11px; }
+ .hof-menu-inquiry { grid-column: auto; } .hof-menu-inquiry input, .hof-menu-inquiry textarea, .hof-menu-inquiry select { font-size: 16px; } .hof-menu-bottom { flex-direction: column; align-items: flex-start; gap: 15px; margin-top: 40px; } .hof-menu-bottom > div { margin-left: 0; }
+}
+@media (max-width: 359px) {
+ .hof-header-brand { gap: 8px; }
+ .hof-header-actions { gap: 7px; }
+ .hof-site-header .hof-logo { min-width: 76px; }
+ .hof-site-header .hof-logo-main { font-size: 27px; }
+ .hof-availability-circle { width: 30px; height: 30px; }
+ .hof-header-actions > .hof-talk-button { gap: 8px; padding-left: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .hof-menu-overlay { transition: opacity .15s; clip-path: none; } .hof-availability-tip i { animation: none; } .hof-menu-links li, .hof-roll-char { transition: none; } }
