@@ -4,8 +4,8 @@ import { galleries } from "../data/galleries.js";
 import { useSiteTheme } from '../lib/site-theme';
 
 const palettes = {
-  light: { background: 'transparent', ink: '#131516', warm: '#008080' },
-  dark: { background: 'transparent', ink: '#FFFFFF', warm: '#EF233C' },
+  light: { background: '#ffffff', ink: '#131516', warm: '#EF233C' },
+  dark: { background: '#131516', ink: '#FFFFFF', warm: '#EF233C' },
 };
 
 const photoFrom = (galleryId: string): TuckPhoto => {

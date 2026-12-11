@@ -101,12 +101,12 @@ html, body {
 .hof-interest label span { color: var(--site-ink); border-color: var(--site-rule); }
 .hof-interest input:checked + span { color: var(--site-surface); background: var(--site-ink); }
 
-body .hof-footer-composition .tpf-root { background: transparent !important; color: var(--site-ink) !important; }
+body .hof-footer-composition .tpf-root { background: var(--site-surface) !important; color: var(--site-ink) !important; }
 body .hof-footer-composition .tpf-h, body .hof-footer-composition .tpf-tag,
 body .hof-footer-composition .tpf-a, .hof-halftone-footer .hwf-brand strong { color: var(--site-ink); }
 body .hof-footer-composition .tpf-p, body .hof-footer-composition .tpf-ct,
 .hof-footer-composition .tpf-tag span:last-child, .hof-halftone-footer .hwf-brand span { color: var(--site-muted); }
-.hof-footer-composition .tpf-bottom { background: transparent; border-color: var(--site-rule); }
+.hof-footer-composition .tpf-bottom { background: var(--site-surface); border-color: var(--site-rule); }
 :root:not([data-theme='dark']) .hof-footer-composition .tpf-mark img { filter: invert(1); }
 .hof-halftone-footer { border-color: var(--site-rule); }
 
