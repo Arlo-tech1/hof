@@ -2,6 +2,7 @@ import TuckPileFooter, { type TuckPhoto } from "./ui/tuck-pile-footer";
 import HalftoneWordmarkFooter from "./ui/halftone-wordmark-footer";
 import { galleries } from "../data/galleries.js";
 import { useSiteTheme } from '../lib/site-theme';
+import './site-footer-credit.css';
 
 const palettes = {
   light: { background: '#ffffff', ink: '#131516', warm: '#EF233C' },
@@ -51,6 +52,18 @@ export default function SiteFooter() {
         height="clamp(270px, 43vw, 640px)"
         className="hof-halftone-footer"
       />
+      <div className="hof-footer-credit">
+        <p>© {new Date().getFullYear()} House of Fatoba.</p>
+        <p className="hof-footer-credit-byline">
+          <span>Designed &amp; developed by</span>
+          <a href="https://arlotech.com.ng" target="_blank" rel="noopener noreferrer" aria-label="Arlotech (opens in a new tab)">
+            <span>Arlotech</span>
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true" focusable="false">
+              <path d="M4 12 12 4M5 4h7v7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </a>
+        </p>
+      </div>
     </div>
   );
 }
