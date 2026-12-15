@@ -4,7 +4,7 @@ import {
   ArrowUpRight,
   Check,
 } from "lucide-react";
-import heroPortrait from "../assets/media/hero-portrait-cutout.webp";
+import heroPortrait from "../assets/media/scarlet-gown.webp";
 import aboutOnset from "../assets/media/about-onset.webp";
 import EliasAuthorHero from "./components/ui/elias-author-hero";
 import ConstellationGrid from "./components/ui/constellation-grid";
@@ -25,7 +25,7 @@ import { galleries as galleryData } from "./data/galleries.js";
 type Photo = {
   id: string;
   title: string;
-  year: string;
+  year?: string;
   src: string;
   alt: string;
   placeholder?: boolean;
@@ -52,7 +52,7 @@ const heroBooks = galleries.map((gallery) => ({
   label: gallery.name,
   title: gallery.tagline,
   src: gallery.cover,
-  alt: gallery.photos.find((photo) => !photo.placeholder)?.alt || gallery.name,
+  alt: gallery.photos.find((photo) => photo.src === gallery.cover)?.alt || gallery.name,
   topics: [gallery.name],
   coverLines: [gallery.name, 'Stories'],
   art: 'days' as const,
@@ -65,8 +65,8 @@ const orbitSlides: OrbitSlide[] = allPhotos.map((photo) => ({
   src: photo.src,
   alt: photo.alt,
   title: photo.title,
-  tags: [photo.galleryName, photo.year, "HOF"],
-  caption: photo.galleryName + " · " + photo.year,
+  tags: photo.year ? [photo.galleryName, photo.year, "HOF"] : [photo.galleryName, "HOF"],
+  caption: photo.year ? photo.galleryName + " · " + photo.year : photo.galleryName,
 }));
 
 const services = [
@@ -193,9 +193,9 @@ export default function App() {
             }}
             portrait={{
               src: heroPortrait,
-              alt: "House of Fatoba photographer, standing with arms crossed",
-              width: 1122,
-              height: 1402,
+              alt: "Woman in a scarlet gown against a dark studio backdrop",
+              width: 1536,
+              height: 1920,
             }}
             books={heroBooks}
             bookCard={{ href: '#collections', open: 'Open album', close: 'Close and show next album', folio: '1' }}

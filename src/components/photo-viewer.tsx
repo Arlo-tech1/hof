@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 
-export type ViewerPhoto = { id: string; src: string; alt: string; title: string; year: string };
+export type ViewerPhoto = { id: string; src: string; alt: string; title: string; year?: string };
 export default function PhotoViewer({ photos, index, collection, onChange, onClose }: {
   photos: ViewerPhoto[]; index: number; collection: string; onChange: (index: number) => void; onClose: () => void;
 }) {
@@ -55,7 +55,7 @@ export default function PhotoViewer({ photos, index, collection, onChange, onClo
       <img key={photo.id} src={photo.src} alt={photo.alt} className={loaded ? 'is-loaded' : ''} onLoad={() => setLoaded(true)} onError={() => setLoaded(true)} draggable={false} />
       {photos.length > 1 ? <button type='button' className='viewer-next' aria-label='Next photograph' onClick={() => step(1)}><ChevronRight size={25} /></button> : null}
     </div>
-    <div className='viewer-details'><div><h2>{photo.title}</h2><p>{collection} <i>/</i> {photo.year}</p></div><span>House of Fatoba</span></div>
+    <div className='viewer-details'><div><h2>{photo.title}</h2><p>{collection}{photo.year && <> <i>/</i> {photo.year}</>}</p></div><span>House of Fatoba</span></div>
     {photos.length > 1 ? <nav className='viewer-filmstrip' aria-label='Photographs in this collection'>{photos.map((item, i) => <button type='button' key={item.id} aria-label={`View ${item.title}`} aria-current={i === index ? 'true' : undefined} onClick={() => onChange(i)}><img src={item.src} alt='' loading='lazy' /></button>)}</nav> : <p className='viewer-single'>A frame from the wedding collection.</p>}
     <p className='sr-only' aria-live='polite'>{photo.title}, photograph {index + 1} of {photos.length}</p>
   </div>, document.body);

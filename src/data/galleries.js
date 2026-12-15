@@ -52,6 +52,13 @@ import wedding01 from "../../assets/media/work-11.webp";
 import weddingSoon01 from "../../assets/media/wedding-soon-01.webp";
 import weddingSoon02 from "../../assets/media/wedding-soon-02.webp";
 
+import monochromePortrait from "../../assets/media/monochrome-portrait.webp";
+import traditionalRed from "../../assets/media/traditional-red.webp";
+import blueGown from "../../assets/media/blue-gown.webp";
+import floralSet from "../../assets/media/floral-set.webp";
+import scarletGown from "../../assets/media/scarlet-gown.webp";
+import studioMotion from "../../assets/media/studio-in-motion.webp";
+
 export const galleries = [
   {
     id: "birthday",
@@ -90,8 +97,26 @@ export const galleries = [
     tagline: "The person, honestly",
     description:
       "Studio and environmental portraits with minimal direction and maximum expression — for personal brands, creatives and quiet confidence.",
-    cover: portrait02,
+    cover: monochromePortrait,
     photos: [
+      {
+        id: "monochrome-portrait",
+        title: "Monochrome",
+        src: monochromePortrait,
+        alt: "Black-and-white close-up of a woman resting her cheek on her hand",
+      },
+      {
+        id: "traditional-red",
+        title: "Red Regalia",
+        src: traditionalRed,
+        alt: "Man in red traditional attire and a matching cap holding a walking stick",
+      },
+      {
+        id: "blue-gown",
+        title: "Blue Hour",
+        src: blueGown,
+        alt: "Woman in a blue sequined gown with a sculptural neckline against a blue-grey backdrop",
+      },
       {
         id: "portrait-01",
         title: "White Light — Studio",
@@ -121,8 +146,26 @@ export const galleries = [
     tagline: "Stories with a cinematic edge",
     description:
       "Fashion and concept imagery built for campaigns, lookbooks and storytelling — graded by hand, lit with intent.",
-    cover: editorial02,
+    cover: floralSet,
     photos: [
+      {
+        id: "floral-set",
+        title: "The Green Set",
+        src: floralSet,
+        alt: "Model carrying a bag on a green set framed by flowers",
+      },
+      {
+        id: "scarlet-gown",
+        title: "Scarlet",
+        src: scarletGown,
+        alt: "Studio portrait of a woman in a scarlet gown with one hand raised to her hair",
+      },
+      {
+        id: "studio-in-motion",
+        title: "In Motion",
+        src: studioMotion,
+        alt: "Model in an orange and white jacket lifting one foot against a dark studio backdrop",
+      },
       {
         id: "editorial-01",
         title: "Crimson Muse",
