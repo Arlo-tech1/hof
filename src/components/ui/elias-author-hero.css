@@ -300,37 +300,3 @@
  .elias-hero.ea-hero .ea-book { top: calc(var(--ea-top) - 26 * var(--ea-u)); }
  .elias-hero.ea-hero .ea-book-frame { height: calc(170 * var(--ea-u)); }
 }
-
-/* Give the full studio photograph its own space alongside the masthead. */
-.elias-hero.ea-hero .ea-portrait {
-  mask-image: none;
-  object-fit: contain;
-}
-@media (width >= 1024px) and (aspect-ratio >= 5/4) {
-  .elias-hero.ea-hero .ea-name-first,
-  .elias-hero.ea-hero .ea-name-last {
-    left: 0;
-    right: auto;
-    font-size: 8cqw;
-  }
-  .elias-hero.ea-hero .ea-name-last { top: calc(var(--ea-top) + 7cqw); }
-  .elias-hero.ea-hero .ea-portrait {
-    left: 38%;
-    width: 32%;
-    height: auto;
-    max-height: 86%;
-    top: 5%;
-  }
-  .elias-hero.ea-hero .ea-pad { left: 72%; width: 28%; }
-  .elias-hero.ea-hero .ea-pad-inner { padding-inline: 0; }
-}
-@media (width < 1024px), (aspect-ratio < 5/4) {
-  .elias-hero.ea-hero .ea-figure::after { display: none; }
-  .elias-hero.ea-hero .ea-portrait {
-    position: static;
-    display: block;
-    width: min(100%, 420px);
-    height: auto;
-    margin: 20px auto 0;
-  }
-}

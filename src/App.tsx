@@ -4,7 +4,7 @@ import {
   ArrowUpRight,
   Check,
 } from "lucide-react";
-import heroPortrait from "../assets/media/scarlet-gown.webp";
+import heroPortrait from "../assets/media/hero-portrait-cutout.webp";
 import aboutOnset from "../assets/media/about-onset.webp";
 import EliasAuthorHero from "./components/ui/elias-author-hero";
 import ConstellationGrid from "./components/ui/constellation-grid";
@@ -193,9 +193,9 @@ export default function App() {
             }}
             portrait={{
               src: heroPortrait,
-              alt: "Woman in a scarlet gown against a dark studio backdrop",
-              width: 1536,
-              height: 1920,
+              alt: "House of Fatoba photographer, standing with arms crossed",
+              width: 1122,
+              height: 1402,
             }}
             books={heroBooks}
             bookCard={{ href: '#collections', open: 'Open album', close: 'Close and show next album', folio: '1' }}
