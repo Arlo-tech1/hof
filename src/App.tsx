@@ -219,8 +219,8 @@ export default function App() {
           text="Every frame holds a little more."
           at={4}
           image={{
-            src: galleries.find((gallery) => gallery.id === "wedding")?.cover || realPhotos[0],
-            alt: "A wedding portrait from the House of Fatoba collection",
+            src: galleries.find((gallery) => gallery.id === "eveningwear")!.cover,
+            alt: "Woman in a black evening gown with a lavender ruffled train",
           }}
           length={1.25}
           ground="transparent"

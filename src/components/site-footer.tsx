@@ -8,16 +8,10 @@ const palettes = {
   dark: { background: '#131516', ink: '#FFFFFF', warm: '#EF233C' },
 };
 
-const photoFrom = (galleryId: string): TuckPhoto => {
-  const gallery = galleries.find((item: { id: string }) => item.id === galleryId);
-  const photo = gallery?.photos.find((item: { placeholder?: boolean }) => !item.placeholder);
-  return {
-    src: photo?.src || gallery?.cover || "",
-    alt: photo?.alt || gallery?.name || "House of Fatoba photograph",
-  };
-};
-
-const photos = [photoFrom("portrait"), photoFrom("editorial"), photoFrom("birthday"), photoFrom("wedding")];
+const photos: TuckPhoto[] = galleries.map(gallery => ({
+  src: gallery.cover,
+  alt: gallery.photos.find(photo => photo.src === gallery.cover)?.alt || gallery.name,
+}));
 
 export default function SiteFooter() {
   const theme = useSiteTheme();
@@ -31,7 +25,7 @@ export default function SiteFooter() {
         email="contact@syb.studio"
         columns={[
           { title: "Explore", links: [{ label: "Work", href: "#work" }, { label: "About", href: "#about" }, { label: "Services", href: "#services" }] },
-          { title: "Collections", links: [{ label: "Portraits", href: "#collections" }, { label: "Editorial", href: "#collections" }, { label: "Celebrations", href: "#collections" }] },
+          { title: "Collections", links: galleries.map(gallery => ({ label: gallery.name, href: "#collections" })) },
           { title: "Connect", links: [{ label: "Email", href: "mailto:contact@syb.studio" }, { label: "WhatsApp", href: "https://wa.me/message/C7WBEDY73CBVF1" }, { label: "Instagram", href: "https://www.instagram.com/_syb_photography" }] },
         ]}
         tagline={["Photographs with feeling.", "House of Fatoba · Lagos.", "Available for destination work."]}

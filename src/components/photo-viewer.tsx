@@ -56,7 +56,7 @@ export default function PhotoViewer({ photos, index, collection, onChange, onClo
       {photos.length > 1 ? <button type='button' className='viewer-next' aria-label='Next photograph' onClick={() => step(1)}><ChevronRight size={25} /></button> : null}
     </div>
     <div className='viewer-details'><div><h2>{photo.title}</h2><p>{collection}{photo.year && <> <i>/</i> {photo.year}</>}</p></div><span>House of Fatoba</span></div>
-    {photos.length > 1 ? <nav className='viewer-filmstrip' aria-label='Photographs in this collection'>{photos.map((item, i) => <button type='button' key={item.id} aria-label={`View ${item.title}`} aria-current={i === index ? 'true' : undefined} onClick={() => onChange(i)}><img src={item.src} alt='' loading='lazy' /></button>)}</nav> : <p className='viewer-single'>A frame from the wedding collection.</p>}
+    {photos.length > 1 ? <nav className='viewer-filmstrip' aria-label='Photographs in this collection'>{photos.map((item, i) => <button type='button' key={item.id} aria-label={`View ${item.title}`} aria-current={i === index ? 'true' : undefined} onClick={() => onChange(i)}><img src={item.src} alt='' loading='lazy' /></button>)}</nav> : <p className='viewer-single'>A frame from the {collection} collection.</p>}
     <p className='sr-only' aria-live='polite'>{photo.title}, photograph {index + 1} of {photos.length}</p>
   </div>, document.body);
 }
