@@ -218,6 +218,7 @@ export default function HalftoneWordmarkFooter({
     let dpr = 1
     let px = -1e5
     let py = -1e5
+    let resumeAt = 0
     let raf = 0
     let visible = true
     let awake = true
@@ -225,7 +226,7 @@ export default function HalftoneWordmarkFooter({
     // Flat arrays: x, y, vx, vy, hx, hy, r per dot.
     let dots = new Float32Array(0)
     let count = 0
-    let grainTile = null as HTMLCanvasElement | null
+    let grainPattern: CanvasPattern | null = null
     const ink = hwfHex(opts.current.colors.ink) || [233, 228, 218]
     const warm = hwfHex(opts.current.colors.warm) || [233, 118, 43]
 
@@ -282,8 +283,8 @@ export default function HalftoneWordmarkFooter({
       dots = new Float32Array(tmp)
       count = tmp.length / 7
 
-      // A fixed tile of print grain, drawn once and laid over every frame.
-      grainTile = document.createElement("canvas")
+      // Reuse the same print texture until the layout changes.
+      const grainTile = document.createElement("canvas")
       grainTile.width = 256
       grainTile.height = 256
       const g = grainTile.getContext("2d")
@@ -295,6 +296,7 @@ export default function HalftoneWordmarkFooter({
           id.data[i + 3] = Math.random() < 0.5 ? 0 : 255
         }
         g.putImageData(id, 0, 0)
+        grainPattern = ctx.createPattern(grainTile, "repeat")
       }
       awake = true
     }
@@ -334,8 +336,11 @@ export default function HalftoneWordmarkFooter({
           y = s[1]
           vx = s[2]
           vy = s[3]
-          if (Math.abs(vx) + Math.abs(vy) > 0.02 || Math.abs(x - hx) + Math.abs(y - hy) > 0.05) moving = true
-          else {
+          // A stationary pointer can hold dots away from home even after they settle.
+          const displaced = Math.abs(x - hx) + Math.abs(y - hy) > 0.05
+          const held = (x - px) ** 2 + (y - py) ** 2 < r * r
+          if (Math.abs(vx) + Math.abs(vy) > 0.02 || (displaced && !held)) moving = true
+          else if (!displaced) {
             x = hx
             y = hy
             vx = 0
@@ -359,25 +364,22 @@ export default function HalftoneWordmarkFooter({
         ctx.fill()
       }
 
-      if (grainTile && o.grain > 0) {
+      awake = moving || ringAge < 900
+      // Blend the full-resolution grain once on the settled frame.
+      if (!awake && grainPattern && o.grain > 0) {
         ctx.globalAlpha = Math.min(1, o.grain) * 0.09
         ctx.globalCompositeOperation = "overlay"
-        const pattern = ctx.createPattern(grainTile, "repeat")
-        if (pattern) {
-          ctx.fillStyle = pattern
-          ctx.fillRect(0, 0, w, h)
-        }
+        ctx.fillStyle = grainPattern
+        ctx.fillRect(0, 0, w, h)
         ctx.globalAlpha = 1
         ctx.globalCompositeOperation = "source-over"
       }
-      // Sleep once everything is home and nothing is pushing.
-      awake = moving || ringAge < 900 || px > -1e4
     }
 
     const loop = (now: number) => {
       raf = 0
       if (!visible) return
-      draw(now)
+      if (now >= resumeAt) draw(now)
       if (awake) raf = requestAnimationFrame(loop)
     }
     const wake = () => {
@@ -385,23 +387,32 @@ export default function HalftoneWordmarkFooter({
       if (!raf && visible) raf = requestAnimationFrame(loop)
     }
 
-    const toLocal = (e: PointerEv) => {
+    const toLocal = (e: MouseEvent) => {
       const b = canvas.getBoundingClientRect()
       return [e.clientX - b.left, e.clientY - b.top]
     }
     const onMove = (e: PointerEv) => {
-      if (!opts.current.interactive) return
+      if (!opts.current.interactive || reduced || e.pointerType === "touch") return
+      if (performance.now() < resumeAt) return
       const p = toLocal(e)
       px = p[0]
       py = p[1]
       wake()
     }
     const onLeave = () => {
+      if (px === -1e5) return
       px = -1e5
       py = -1e5
       wake()
     }
-    const onDown = (e: PointerEv) => {
+    const onScroll = () => {
+      if (!visible) return
+      // Leave the last frame in place until scrolling settles.
+      resumeAt = performance.now() + 100
+      onLeave()
+    }
+    // A swipe also fires pointerdown. Wait for a completed click or tap.
+    const onClick = (e: MouseEvent) => {
       if (!opts.current.interactive || reduced) return
       if ((e.target as HTMLElement).closest("a,button")) return
       const p = toLocal(e)
@@ -409,21 +420,22 @@ export default function HalftoneWordmarkFooter({
       wake()
     }
 
-    layout()
-    draw(performance.now())
-    wake()
+    // Prepaint the wordmark so entering the viewport requires no redraw.
+    const repaint = () => {
+      layout()
+      draw(performance.now())
+      if (awake) wake()
+    }
 
+    window.addEventListener("scroll", onScroll, { passive: true })
     root.addEventListener("pointermove", onMove)
     root.addEventListener("pointerleave", onLeave)
-    root.addEventListener("pointerdown", onDown)
-    const ro = new ResizeObserver(() => {
-      layout()
-      wake()
-    })
+    root.addEventListener("click", onClick)
+    const ro = new ResizeObserver(repaint)
     ro.observe(root)
     const io = new IntersectionObserver((entries) => {
       visible = entries[0] ? entries[0].isIntersecting : true
-      if (visible) wake()
+      if (visible && awake) wake()
     })
     io.observe(root)
     // A web font that lands late re-sets the word in its real face.
@@ -431,8 +443,7 @@ export default function HalftoneWordmarkFooter({
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
         if (!alive) return
-        layout()
-        wake()
+        repaint()
       })
     }
 
@@ -441,9 +452,10 @@ export default function HalftoneWordmarkFooter({
       cancelAnimationFrame(raf)
       ro.disconnect()
       io.disconnect()
+      window.removeEventListener("scroll", onScroll)
       root.removeEventListener("pointermove", onMove)
       root.removeEventListener("pointerleave", onLeave)
-      root.removeEventListener("pointerdown", onDown)
+      root.removeEventListener("click", onClick)
     }
   }, [key])
 
