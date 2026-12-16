@@ -41,7 +41,20 @@ export default function PageMotion({ enabled, locked }: { enabled: boolean; lock
     const lenis = new Lenis({
       autoRaf: true, lerp: .085, smoothWheel: true, syncTouch: false,
       anchors: { duration: 1.2 },
-      prevent: node => !!node.closest('[data-lenis-prevent], textarea, [role="dialog"]') || lockedRef.current,
+      prevent: node => !!node.closest('[data-lenis-prevent], [role="dialog"]') || lockedRef.current,
+      virtualScroll: ({ event, deltaY }) => {
+        const field = event.target;
+        if (!(field instanceof HTMLTextAreaElement)) return true;
+        // Keep page scrolling at either edge and when the message fits.
+        const scrollField = event.type === 'wheel' && (deltaY > 0
+          ? field.scrollTop + field.clientHeight < field.scrollHeight - 1
+          : deltaY < 0 && field.scrollTop > 0);
+        // Stop an existing glide before it can overwrite native scrolling.
+        if ((event.type === 'touchstart' || scrollField) && lenis.isScrolling === 'smooth') {
+          lenis.reset();
+        }
+        return !scrollField;
+      },
     });
     const syncLock = () => {
       const blocked = lockedRef.current || document.body.style.overflow === 'hidden' || document.documentElement.style.overflow === 'hidden';
