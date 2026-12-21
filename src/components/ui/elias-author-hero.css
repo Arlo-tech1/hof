@@ -233,8 +233,10 @@
   .ea-nav-status-dot::after, .ea-letter-caret { animation: auto ease 0s 1 normal none running none; }
 }
 }
-.elias-hero.ea-hero .ea-hof-wordmark { display: flex; align-items: center; flex-direction: column; font-family: "Playfair Display", Georgia, serif; font-size: 36px; color: #131516; letter-spacing: -.065em; }
-.elias-hero.ea-hero .ea-hof-wordmark > span { font-family: "Figtree", sans-serif; font-size: 7px; letter-spacing: .17em; margin-top: 5px; font-weight: 600; }
+.elias-hero.ea-hero .ea-hof-wordmark { width: 100px; height: auto; }
+.elias-hero.ea-hero .ea-letter-stamp { padding: 0; }
+.ea-letter-stamp img, .ea-wax-seal img { width: 78%; height: auto; }
+.ea-letter-stamp.is-pressed img, .ea-wax-seal img, :root[data-theme='dark'] .ea-hof-wordmark { filter: invert(1); }
 .elias-hero.ea-hero .ea-letter-sheet { background: #fff; box-shadow: 0 15px 45px -20px #13151655; border: 1px solid #1315160d; }
 .elias-hero.ea-hero .ea-letter-stamp, .elias-hero.ea-hero .ea-postmark { color: #EF233C; border-color: #EF233C; }
 .elias-hero.ea-hero .ea-letter-stamp.is-pressed { background: #EF233C; color: #fff; }

@@ -43,7 +43,7 @@ Collections use the original Glass Folder Cards component. The frosted panels op
 
 Both inquiry forms collect an optional shoot date and a required location, which are included in the WhatsApp draft. A blocked popup falls back to copying the draft or showing selectable text. Preparing an inquiry does not send it automatically.
 
-The vector H.O.F Studio marks in `public/hof-mark.svg` and `public/hof-mark-white.svg` follow the supplied typographic reference. The navigation uses the same outlined glyphs in `src/components/brand-glyphs.ts`. The dotted footer uses a clear sans serif F and keeps every letter visible; its interactive print pile contains the photographer's own contact sheet.
+The logo comes from the studio’s original black-on-white image. Run `node scripts/generate-brand.mjs <original-image>` to regenerate the transparent mark, black and white SVGs, favicons and home-screen icons. The SVGs embed the original pixel coverage as a lossless PNG. The navigation, loader, stamps, gallery and footer share the same artwork. The interactive footer samples its alpha channel, and the social preview uses the white version.
 
 The hero WebP preserves transparency and uses lossless compression (about 951 KB versus the 1.59 MB PNG). Typography is consolidated around Figtree, Playfair Display, Inter, and IBM Plex Mono.
 

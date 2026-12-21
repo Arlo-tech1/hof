@@ -7,10 +7,10 @@ import { fileURLToPath, URL } from "node:url";
 // Generate a crawler-friendly, branded share card from real portfolio assets.
 // The final JPEG is emitted at a stable URL, not a Vite-hashed asset path.
 const shareOrigin = "https://hofphotograhers.vercel.app";
-const shareImage = shareOrigin + "/social-preview.jpg";
+const shareImage = shareOrigin + "/social-preview.jpg?v=studio";
 const shareTitle = "H.O.F Studio — House of Fatoba Photography";
 const shareDescription = "Photographs with feeling. Portraits, celebrations and editorial stories in Lagos and beyond.";
-const shareAlt = "H.O.F Studio logo alongside a portrait and a scarlet eveningwear photograph from the House of Fatoba portfolio.";
+const shareAlt = "House of Fatoba camera logo alongside a portrait and a scarlet eveningwear photograph from the House of Fatoba portfolio.";
 
 function socialPreview() {
   const source = (name) => fileURLToPath(new URL(name, import.meta.url));

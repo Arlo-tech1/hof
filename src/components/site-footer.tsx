@@ -1,3 +1,4 @@
+import { hofArtworkSrc } from "./brand-mark";
 import TuckPileFooter, { type TuckPhoto } from "./ui/tuck-pile-footer";
 import HalftoneWordmarkFooter from "./ui/halftone-wordmark-footer";
 import { galleries } from "../data/galleries.js";
@@ -35,7 +36,8 @@ export default function SiteFooter() {
         className="hof-pile-footer"
       />
       <HalftoneWordmarkFooter
-        wordmark="H.O.F"
+        artwork={hofArtworkSrc}
+        wordmark="House of Fatoba"
         label="HOUSE OF FATOBA"
         meta="Photography · Lagos, Nigeria"
         columns={[]}
@@ -49,7 +51,7 @@ export default function SiteFooter() {
         fontFamily="'Inter', Arial, sans-serif"
         fontWeight={900}
         monoFamily="'IBM Plex Mono', ui-monospace, monospace"
-        height="clamp(270px, 43vw, 640px)"
+        height="clamp(270px, calc(38vw + 120px), 700px)"
         className="hof-halftone-footer"
       />
       <div className="hof-footer-credit">

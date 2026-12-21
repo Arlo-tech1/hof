@@ -13,6 +13,7 @@ import PhotoViewer from './components/photo-viewer';
 import GuidelineFanPreloader from "./components/ui/guideline-fan-preloader";
 import IrisScroll from "./components/ui/iris-scroll";
 import OrbitSlider, { type OrbitSlide } from "./components/ui/orbit-slider";
+import { HofWordmark } from "./components/brand-mark";
 import SiteFooter from "./components/site-footer";
 import PageMotion, { RevealHeading } from './components/page-motion';
 import SiteNavigation from './components/site-navigation';
@@ -202,9 +203,9 @@ export default function App() {
             letter={{
               eyebrow: "A NOTE TO THE NEXT STORY",
               greeting: "Dear next frame,",
-              stamp: "HOF",
+              stamp: <HofWordmark alt="" />,
               postmark: 'House of Fatoba',
-              seal: 'F',
+              seal: <HofWordmark alt="" />,
               sealing: 'A story worth keeping',
               counter: 'Note',
               messages: ["Let's make something worth keeping.", "The best photographs begin with you being yourself.", "Your story deserves to be seen, felt, and remembered."],
@@ -351,7 +352,7 @@ export default function App() {
 
   return (
     <GuidelineFanPreloader
-      text="H.O.F"
+      logo={<HofWordmark alt="" />}
       title="House of Fatoba"
       headline="PHOTO STORY"
       scenes={1}

@@ -10,7 +10,7 @@
 //
 // One file, React only. A 2D canvas for the dots and the grain, real anchors
 // for the links. Every rule in the scoped <style> is .hwf- prefixed and nothing
-// is fetched: the faces come from the host page or the fallback stacks.
+// else is required for a text-only wordmark.
 
 import * as React from "react"
 
@@ -38,6 +38,8 @@ export interface FooterColumn {
 export interface HalftoneWordmarkFooterProps {
   /** The giant word printed in dots. Lowercase reads best. */
   wordmark?: string
+  /** Optional transparent artwork. The wordmark remains its accessible label. */
+  artwork?: string
   /** Top-left studio line. */
   label?: string
   /** The muted line under it. */
@@ -181,6 +183,7 @@ const HWF_CSS = `
 
 export default function HalftoneWordmarkFooter({
   wordmark = "halden",
+  artwork,
   label = "Halden Studio",
   meta = "House of Fatoba / Lagos, Nigeria",
   columns = DEFAULT_COLUMNS,
@@ -201,9 +204,10 @@ export default function HalftoneWordmarkFooter({
   const colors = { ...(PRESETS[preset] || PRESETS.night), ...(palette || {}) }
   const rootRef = React.useRef(null as HTMLElement | null)
   const canvasRef = React.useRef(null as HTMLCanvasElement | null)
+  const ruleRef = React.useRef<HTMLDivElement>(null)
   const opts = React.useRef({ colors, dotGap, radius, crop, grain, interactive, fontFamily, fontWeight, wordmark })
   opts.current = { colors, dotGap, radius, crop, grain, interactive, fontFamily, fontWeight, wordmark }
-  const key = [wordmark, dotGap, crop, grain, fontFamily, fontWeight, colors.background, colors.ink, colors.warm].join("|")
+  const key = [artwork, wordmark, dotGap, crop, grain, fontFamily, fontWeight, colors.background, colors.ink, colors.warm].join("|")
 
   React.useEffect(() => {
     const root = rootRef.current
@@ -230,6 +234,9 @@ export default function HalftoneWordmarkFooter({
     const ink = hwfHex(opts.current.colors.ink) || [233, 228, 218]
     const warm = hwfHex(opts.current.colors.warm) || [233, 118, 43]
 
+    const logo = artwork ? new Image() : null
+    let logoBox: [number, number, number, number] | null = null
+
     const layout = () => {
       const o = opts.current
       const rect = root.getBoundingClientRect()
@@ -239,26 +246,38 @@ export default function HalftoneWordmarkFooter({
       canvas.width = Math.round(w * dpr)
       canvas.height = Math.round(h * dpr)
 
-      // Set the word once, at a size that fills the width, on a 1x mask.
+      // Sample a 1x mask once per layout, outside the animation loop.
       const mask = document.createElement("canvas")
       mask.width = w
       mask.height = h
       const m = mask.getContext("2d", { willReadFrequently: true })
       if (!m) return
-      const face = o.fontWeight + " 100px " + o.fontFamily
-      m.font = face
-      const word = o.wordmark || " "
-      const fit = hwfFitSize(m.measureText(word).width, w * 0.96)
-      m.font = o.fontWeight + " " + fit + "px " + o.fontFamily
-      const box = m.measureText(word)
-      const cap = box.actualBoundingBoxAscent || fit * 0.72
-      const c = Math.max(0, Math.min(0.6, o.crop))
-      m.fillStyle = "#000"
-      m.textBaseline = "alphabetic"
-      m.fillText(word, (w - box.width) / 2, h + cap * c - Math.max(12, h * .045))
+      if (logo && logo.naturalWidth) {
+        // Fit the full artwork below the caption, even when it wraps.
+        const rule = ruleRef.current
+        const top = rule ? rule.offsetTop + rule.offsetHeight : 0
+        const available = Math.max(1, h - top - 16)
+        const scale = Math.min(w * 0.92 / logo.naturalWidth, available / logo.naturalHeight)
+        const width = logo.naturalWidth * scale
+        const height = logo.naturalHeight * scale
+        logoBox = [(w - width) / 2, top + (available - height) / 2, width, height]
+        m.drawImage(logo, ...logoBox)
+      } else if (!logo) {
+        const face = o.fontWeight + " 100px " + o.fontFamily
+        m.font = face
+        const word = o.wordmark || " "
+        const fit = hwfFitSize(m.measureText(word).width, w * 0.96)
+        m.font = o.fontWeight + " " + fit + "px " + o.fontFamily
+        const box = m.measureText(word)
+        const cap = box.actualBoundingBoxAscent || fit * 0.72
+        const c = Math.max(0, Math.min(0.6, o.crop))
+        m.fillStyle = "#000"
+        m.textBaseline = "alphabetic"
+        m.fillText(word, (w - box.width) / 2, h + cap * c - Math.max(12, h * .045))
+      }
       const img = m.getImageData(0, 0, w, h).data
 
-      const gap = Math.max(3, o.dotGap)
+      const gap = Math.max(3, logoBox ? Math.min(o.dotGap, logoBox[2] / 160) : o.dotGap)
       const cols = Math.ceil(w / gap)
       const rows = Math.ceil(h / gap)
       const tmp = []
@@ -304,8 +323,8 @@ export default function HalftoneWordmarkFooter({
     const draw = (now: number) => {
       const o = opts.current
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      ctx.fillStyle = o.colors.background
-      ctx.fillRect(0, 0, w, h)
+      // Let the footer background show through the transparent parts of the mark.
+      ctx.clearRect(0, 0, w, h)
 
       const r = o.interactive && !reduced ? Math.max(0, o.radius) : 0
       const ringAge = ring.t < 0 ? 1e9 : now - ring.t
@@ -365,10 +384,17 @@ export default function HalftoneWordmarkFooter({
       }
 
       awake = moving || ringAge < 900
+      // Clip the settled print to the exact silhouette, including the fine aperture cuts.
+      // Free the dots during pointer and ripple motion.
+      if (logo && logoBox && !awake && px === -1e5) {
+        ctx.globalCompositeOperation = "destination-in"
+        ctx.drawImage(logo, ...logoBox)
+        ctx.globalCompositeOperation = "source-over"
+      }
       // Blend the full-resolution grain once on the settled frame.
       if (!awake && grainPattern && o.grain > 0) {
         ctx.globalAlpha = Math.min(1, o.grain) * 0.09
-        ctx.globalCompositeOperation = "overlay"
+        ctx.globalCompositeOperation = "source-atop"
         ctx.fillStyle = grainPattern
         ctx.fillRect(0, 0, w, h)
         ctx.globalAlpha = 1
@@ -422,11 +448,16 @@ export default function HalftoneWordmarkFooter({
 
     // Prepaint the wordmark so entering the viewport requires no redraw.
     const repaint = () => {
+      if (logo && !logo.naturalWidth) return
       layout()
       draw(performance.now())
       if (awake) wake()
     }
 
+    if (logo && artwork) {
+      logo.onload = repaint
+      logo.src = artwork
+    }
     window.addEventListener("scroll", onScroll, { passive: true })
     root.addEventListener("pointermove", onMove)
     root.addEventListener("pointerleave", onLeave)
@@ -449,6 +480,7 @@ export default function HalftoneWordmarkFooter({
 
     return () => {
       alive = false
+      if (logo) logo.onload = null
       cancelAnimationFrame(raf)
       ro.disconnect()
       io.disconnect()
@@ -497,7 +529,7 @@ export default function HalftoneWordmarkFooter({
           </nav>
         ))}
       </div>
-      <div className="hwf-rule">
+      <div ref={ruleRef} className="hwf-rule">
         {backToTop ? (
           <button type="button" className="hwf-up" onClick={toTop}>
             Back to top

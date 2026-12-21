@@ -14,10 +14,11 @@
  */
 
 import { createContext, Fragment, useCallback, useContext, useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
-import type { PointerEvent as ReactPointerEvent, SVGProps } from 'react'
+import type { PointerEvent as ReactPointerEvent, ReactNode, SVGProps } from 'react'
 import { animate, AnimatePresence, domAnimation, LazyMotion, m, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 import type { MotionStyle, Transition } from 'motion/react'
 import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react'
+import { HofWordmark } from '../brand-mark'
 import './elias-author-hero.css'
 
 // Joins the truthy class names; the block's classes are passed through untouched
@@ -63,11 +64,11 @@ export interface EliasLetter {
   /** Greeting line, e.g. "Dear tomorrow," */
   greeting: string
   /** Label of the stamp that presses when a letter is finished */
-  stamp: string
+  stamp: ReactNode
   /** Word printed in the postmark, above the date */
   postmark: string
   /** The monogram pressed into the wax seal */
-  seal: string
+  seal: ReactNode
   /** Caption shown with the sealed envelope */
   sealing: string
   /** The promises typed out one after another */
@@ -870,7 +871,7 @@ const HeroNavbar = () => {
             animate={started ? { transform: 'translateY(0%)' } : undefined}
             transition={reveal(reduceMotion, MOTION.delays.nav, 0.9)}
           >
-            <span className='ea-hof-wordmark'>{BRAND.name === 'HOF' ? 'H.O.F' : BRAND.name}<span>{BRAND.expanded || 'HOUSE OF FATOBA'}</span></span>
+            {BRAND.name === 'HOF' ? <HofWordmark className='ea-hof-wordmark' alt={BRAND.expanded} /> : BRAND.name}
           </m.span>
         </a>
 

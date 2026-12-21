@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { HofWordmark } from './brand-mark';
 import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 
@@ -44,7 +45,7 @@ export default function PhotoViewer({ photos, index, collection, onChange, onClo
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
     }
   }}>
-    <header className='viewer-top'><span>H.O.F <i>/</i> {collection}</span><span className='viewer-counter'>{String(index + 1).padStart(2,'0')} <i>/</i> {String(photos.length).padStart(2,'0')}</span><button type='button' className='viewer-close' aria-label='Close photograph' onClick={onClose}><X size={23} /></button></header>
+    <header className='viewer-top'><span><HofWordmark /> <i>/</i> {collection}</span><span className='viewer-counter'>{String(index + 1).padStart(2,'0')} <i>/</i> {String(photos.length).padStart(2,'0')}</span><button type='button' className='viewer-close' aria-label='Close photograph' onClick={onClose}><X size={23} /></button></header>
     <div className='viewer-stage' onClick={event => { if (event.target === event.currentTarget) onClose(); }} onPointerDown={event => { if (event.pointerType === 'touch') touch.current = { x: event.clientX, y: event.clientY }; }} onPointerUp={event => {
       if (!touch.current) return;
       const dx = event.clientX - touch.current.x, dy = event.clientY - touch.current.y;

@@ -1,5 +1,6 @@
 "use client"
 
+import { HofWordmark, hofLogoSrc } from "../brand-mark"
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react"
 
 /**
@@ -196,8 +197,8 @@ function ContactSheet({ photos }: { photos: TuckPhoto[] }) {
   const labels = ['PORTRAIT', 'EDITORIAL', 'BIRTHDAY', 'WEDDING']
   return <svg viewBox="0 0 200 320" aria-hidden="true">
     <rect x="1" y="1" width="198" height="318" rx="3" fill="#182020" />
-    <text x="15" y="23" fill="#fff" fontFamily="Inter,Arial,sans-serif" fontSize="13" fontWeight="900" letterSpacing="2">H.O.F STUDIO</text>
-    <text x="15" y="39" fill="#91b9b5" fontFamily="Arial,sans-serif" fontSize="7.5" letterSpacing="1.5">SELECTED FRAMES</text>
+    <image href={hofLogoSrc} x="15" y="13" width="66" height="28" style={{ filter: "invert(1)" }} />
+    <text x="185" y="30" textAnchor="end" fill="#91b9b5" fontFamily="Arial,sans-serif" fontSize="7.5" letterSpacing="1">SELECTED FRAMES</text>
     {photos.slice(0,4).map((photo, i) => {
       const x = 15 + (i % 2) * 88, y = 53 + Math.floor(i / 2) * 112
       return <g key={photo.src}><rect x={x-1} y={y-1} width="80" height="98" fill="#fff" /><image href={photo.src} x={x} y={y} width="78" height="96" preserveAspectRatio="xMidYMid slice" /><text x={x} y={y+106} fill="#fff" fontFamily="Arial,sans-serif" fontSize="6.5" letterSpacing=".6">{String(i+1).padStart(2,'0')} / {labels[i]}</text></g>
@@ -445,7 +446,7 @@ export default function TuckPileFooter({
       <div className="tpf-bottom">
         <div className="tpf-brand" style={{ "--i": 0 } as CSSProperties}>
           <a className="tpf-mark" href="#home" aria-label="House of Fatoba, back to top">
-            <img src={import.meta.env.BASE_URL + 'hof-mark-white.svg'} alt='H.O.F Studio' width={90} height={40} />
+            <HofWordmark alt="" />
           </a>
           <p className="tpf-tag">
             <span>{tagline[0]}</span>

@@ -1,24 +1,17 @@
-import type { AnchorHTMLAttributes, SVGProps } from "react";
-import { HOF_MAIN, HOF_STUDIO } from './brand-glyphs';
+import type { AnchorHTMLAttributes, ImgHTMLAttributes } from "react";
 
-export function HofWordmark(props: SVGProps<SVGSVGElement>) {
-  return <svg viewBox='0 0 680 300' fill='currentColor' {...props}><path d={HOF_MAIN} /><path d={HOF_STUDIO} /><path d='M16 72V22h55M664 228v50h-55' fill='none' stroke='currentColor' strokeWidth='5' /></svg>;
+// The small transparent export is shared by both themes and the opening reel.
+export const hofLogoSrc = import.meta.env.BASE_URL + "hof-logo.png";
+export const hofArtworkSrc = import.meta.env.BASE_URL + "hof-mark.svg?v=studio";
+
+export function HofWordmark({ alt = "House of Fatoba", ...props }: ImgHTMLAttributes<HTMLImageElement>) {
+  return <img width={432} height={184} {...props} src={hofLogoSrc} alt={alt} />;
 }
 
-type HofLogoProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
-  compact?: boolean;
-};
-
-/** HOF wordmark with the full House of Fatoba name carried in the lockup. */
-export function HofLogo({ compact = false, className = "", ...props }: HofLogoProps) {
+export function HofLogo({ className = "", href = "#home", ...props }: AnchorHTMLAttributes<HTMLAnchorElement>) {
   return (
-    <a
-      {...props}
-      href={props.href || "#home"}
-      className={"hof-logo " + (compact ? "hof-logo-compact " : "") + className}
-      aria-label="House of Fatoba home"
-    >
-      <HofWordmark className='hof-logo-svg' aria-hidden='true' />
+    <a {...props} href={href} className={`hof-logo ${className}`} aria-label="House of Fatoba home">
+      <HofWordmark alt="" />
     </a>
   );
 }

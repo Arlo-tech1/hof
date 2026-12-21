@@ -90,60 +90,10 @@ img {
 }
 
 .hof-logo {
-  position: relative;
   display: inline-flex;
-  width: max-content;
-  min-width: 110px;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 3px 8px 1px;
-  color: var(--hof-white);
-  line-height: 1;
-  isolation: isolate;
-}
-
-.hof-logo-main {
-  position: relative;
-  z-index: 1;
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 2.55rem;
-  font-weight: 700;
-  letter-spacing: -0.095em;
-}
-
-.hof-logo-name {
-  position: relative;
-  z-index: 1;
-  margin-top: -1px;
-  font-size: 0.52rem;
-  font-weight: 600;
-  letter-spacing: 0.19em;
-  white-space: nowrap;
-}
-
-.hof-logo-frame::before,
-.hof-logo-frame::after {
-  position: absolute;
-  z-index: 0;
-  width: 16px;
-  height: 13px;
-  content: "";
-  pointer-events: none;
-}
-
-.hof-logo-frame::before {
-  top: 0;
-  left: 0;
-  border-top: 1px solid var(--hof-teal);
-  border-left: 1px solid var(--hof-teal);
-}
-
-.hof-logo-frame::after {
-  right: 0;
-  bottom: 1px;
-  border-right: 1px solid var(--hof-red);
-  border-bottom: 1px solid var(--hof-red);
+  min-height: 44px;
 }
 
 /* The constellation canvas is transparent so the ink field stays exact. */
@@ -854,18 +804,6 @@ body .hof-footer-composition .tpf-sticker {
 @media (max-width: 760px) {
   :root {
     --page-gutter: 1.25rem;
-  }
-
-  .hof-logo {
-    min-width: 90px;
-  }
-
-  .hof-logo-main {
-    font-size: 2.1rem;
-  }
-
-  .hof-logo-name {
-    font-size: 0.45rem;
   }
 
   .work-section {

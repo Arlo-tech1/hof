@@ -20,8 +20,8 @@ export interface GuidelineFanPreloaderLabels {
 }
 
 export interface GuidelineFanPreloaderProps {
-  /** Scene 1 wordmark. One word per line; pass "
-" to choose the breaks yourself. */
+  /** Optional artwork in place of the first scene's text. */
+  logo?: React.ReactNode
   text?: string
   /** Scene 3 title, set in two lines beside the white cell. */
   title?: string
@@ -635,6 +635,8 @@ const CSS =
   ".gfp-region{font-size:max(8px," + u(15) + ");letter-spacing:-.09em}" +
   ".gfp-wm,.gfp-title,.gfp-big,.gfp-small{margin:0;white-space:nowrap;text-transform:uppercase;font-family:" + SLAB + ";font-weight:400;letter-spacing:-.035em;color:var(--gfp-accent)}" +
   ".gfp-wm{left:calc(var(--x1) + " + u(3) + ");top:calc(var(--y0) - var(--gfp-fit) * " + u(64) + ");font-size:calc(var(--gfp-fit) * " + u(55) + ");line-height:calc(var(--gfp-fit) * " + u(48.5) + ")}" +
+  ".gfp-wm-art{left:calc(var(--x1) + 1cqw);top:auto;bottom:calc(100cqh - var(--y0) + 1.2cqh);width:min(20cqw,24cqh,180px)}" +
+  ".gfp-wm-art img{display:block;width:100%;height:auto}" +
   ".gfp-c1{left:" + right(10) + ";bottom:" + FROM_BOTTOM_0 + q(8) + ")}" +
   ".gfp-c2{left:" + right(11) + ";top:calc(var(--y0) + " + q(35) + ")}" +
   ".gfp-c3{right:" + FROM_RIGHT_0 + q(12) + ");top:calc(var(--y1) - " + q(70) + ")}" +
@@ -676,6 +678,7 @@ function gfpFit(lines: string[], room: number) {
 }
 
 export function GuidelineFanPreloader({
+  logo,
   text = "Slow North Studio",
   title = "Full Circle",
   headline = "Made to move",
@@ -919,7 +922,7 @@ export function GuidelineFanPreloader({
           }).then(typefaces),
         )
       } else waits.push(typefaces())
-      ov.querySelectorAll(".gfp-card img").forEach(function (img) {
+      ov.querySelectorAll(".gfp-card img, .gfp-wm-art img").forEach(function (img) {
         // decode(), not the load event: a loaded but undecoded picture would
         // pop in as an empty card.
         const pic = img as HTMLImageElement
@@ -1066,7 +1069,7 @@ export function GuidelineFanPreloader({
                   <span className="gfp-region">{region}</span>
                 </span>
               </div>
-              <p className="gfp-wm">{spans(mark)}</p>
+              {logo ? <div className="gfp-wm gfp-wm-art">{logo}</div> : <p className="gfp-wm">{spans(mark)}</p>}
             </div>
 
             <div className="gfp-g gfp-g2">

@@ -107,7 +107,7 @@ body .hof-footer-composition .tpf-a, .hof-halftone-footer .hwf-brand strong { co
 body .hof-footer-composition .tpf-p, body .hof-footer-composition .tpf-ct,
 .hof-footer-composition .tpf-tag span:last-child, .hof-halftone-footer .hwf-brand span { color: var(--site-muted); }
 .hof-footer-composition .tpf-bottom { background: var(--site-surface); border-color: var(--site-rule); }
-:root:not([data-theme='dark']) .hof-footer-composition .tpf-mark img { filter: invert(1); }
+:root[data-theme='dark'] .hof-footer-composition .tpf-mark img { filter: invert(1); }
 .hof-halftone-footer { border-color: var(--site-rule); }
 
 @media (min-width: 1024px) { .hof-menu-inquiry { background: var(--site-surface); } }
